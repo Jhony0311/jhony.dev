@@ -2,15 +2,49 @@
 
 import { useEffect, useState } from "react";
 import { MoonIcon, SunIcon } from "@phosphor-icons/react";
-import { navigation } from "../home/home-data";
 import { useTheme } from "../../hooks/useTheme";
+import type { Locale } from "../../i18n/locales";
 import { IconAction } from "./IconAction";
 
-export function FloatingNav() {
+type NavItem = {
+  readonly label: string;
+  readonly href: string;
+};
+
+type FloatingNavLabels = {
+  readonly wordmark: string;
+  readonly switchToDark: string;
+  readonly switchToLight: string;
+  readonly themeLightTitle: string;
+  readonly themeDarkTitle: string;
+  readonly languageNav: string;
+  readonly languageEnglish: string;
+  readonly languageSpanish: string;
+  readonly switchToEnglish: string;
+  readonly switchToSpanish: string;
+  readonly navPrimary: string;
+};
+
+type FloatingNavProps = {
+  readonly locale: Locale;
+  readonly homeHref: string;
+  readonly englishHref: string;
+  readonly spanishHref: string;
+  readonly navigation: readonly NavItem[];
+  readonly labels: FloatingNavLabels;
+};
+
+export function FloatingNav({
+  locale,
+  homeHref,
+  englishHref,
+  spanishHref,
+  navigation,
+  labels,
+}: FloatingNavProps) {
   const [{ isDark }, setTheme] = useTheme();
   const [scrolled, setScrolled] = useState(false);
 
-  // Detect scroll to tighten the nav background
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 16);
     window.addEventListener("scroll", handler, { passive: true });
@@ -22,38 +56,60 @@ export function FloatingNav() {
   }
 
   return (
-    <header className="fixed top-5 left-1/2 z-100 w-[min(calc(100%-2rem),75rem)] -translate-x-1/2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+    <header className="fixed top-5 left-1/2 z-100 w-[min(calc(100%-2rem),82.5rem)] -translate-x-1/2">
       <nav
+        aria-label={labels.navPrimary}
         className={[
-          "flex items-center justify-between rounded-full px-5 py-2.5 backdrop-blur-[14px] transition-shadow duration-300",
+          "flex flex-wrap items-center justify-between gap-2 rounded-full px-5 py-2.5",
           scrolled ? "bg-nav shadow-nav" : "bg-nav ring-1 ring-line",
         ].join(" ")}
       >
-        {/* Wordmark */}
         <a
-          href="/"
-          className="font-mono text-sm font-semibold tracking-[-0.02em] text-ink no-underline"
+          href={homeHref}
+          className="font-display text-sm font-semibold tracking-[-0.02em] text-heading no-underline"
         >
-          jhony.dev
+          {labels.wordmark}
         </a>
 
-        {/* Links + theme toggle */}
-        <div className="flex items-center gap-1">
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
           {navigation.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-1.5 font-mono text-xs text-ink-muted no-underline transition-colors duration-200 hover:bg-canvas-inset hover:text-ink"
+              className="rounded-full px-3 py-1.5 font-display text-xs text-label no-underline transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
             >
               {item.label}
             </a>
           ))}
 
+          <nav aria-label={labels.languageNav} className="flex items-center gap-1">
+            <a
+              href={englishHref}
+              hrefLang="en"
+              lang="en"
+              aria-label={labels.switchToEnglish}
+              aria-current={locale === "en" ? "page" : undefined}
+              className="rounded-full px-2 py-1.5 font-display text-xs text-label no-underline hover:bg-paper-hover hover:text-heading"
+            >
+              {labels.languageEnglish}
+            </a>
+            <a
+              href={spanishHref}
+              hrefLang="es"
+              lang="es"
+              aria-label={labels.switchToSpanish}
+              aria-current={locale === "es" ? "page" : undefined}
+              className="rounded-full px-2 py-1.5 font-display text-xs text-label no-underline hover:bg-paper-hover hover:text-heading"
+            >
+              {labels.languageSpanish}
+            </a>
+          </nav>
+
           <IconAction
             onClick={toggleTheme}
-            ariaLabel={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            title={isDark ? "Light mode" : "Dark mode"}
-            className="ml-1 h-8 w-8 text-ink-muted hover:text-ink"
+            ariaLabel={isDark ? labels.switchToLight : labels.switchToDark}
+            title={isDark ? labels.themeLightTitle : labels.themeDarkTitle}
+            className="ml-1 h-8 w-8 text-label hover:text-heading"
           >
             {isDark ? <SunIcon size={15} weight="bold" /> : <MoonIcon size={15} weight="bold" />}
           </IconAction>

@@ -9,7 +9,7 @@ type PillLinkProps = {
 };
 
 const BASE_CLASSNAME =
-  "inline-flex items-center gap-1.5 rounded-full border border-accent-blue-50 bg-accent-blue-50 px-4 py-2 font-mono text-sm font-medium text-accent-blue no-underline transition-all duration-200 hover:border-accent-blue hover:bg-accent-blue hover:text-canvas active:-translate-y-px";
+  "inline-flex max-w-full items-center gap-1.5 rounded-full border border-heading bg-paper-hover px-4 py-2 font-display text-sm font-medium text-heading no-underline transition-all duration-200 hover:border-heading hover:bg-heading hover:text-paper active:-translate-y-px";
 
 export function PillLink({ href, children, target, rel, className }: PillLinkProps) {
   const mergedClassName = `${BASE_CLASSNAME} ${className ?? ""}`.trim();

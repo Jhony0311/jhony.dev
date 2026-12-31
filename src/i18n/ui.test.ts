@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { locales } from "./locales";
+import { t, ui, type UiKey } from "./ui";
+
+describe("ui catalogs", () => {
+  it("keeps the same keys in English and Spanish", () => {
+    expect(Object.keys(ui.es).sort()).toEqual(Object.keys(ui.en).sort());
+  });
+
+  it("interpolates values", () => {
+    expect(t("en", "entriesCount", { count: 3 })).toBe("3 entries");
+    expect(t("es", "copyright", { year: 2026 })).toBe("© 2026 Jonathan Ortega");
+  });
+
+  it("returns a string for every key in every locale", () => {
+    for (const locale of locales) {
+      for (const key of Object.keys(ui.en) as UiKey[]) {
+        expect(t(locale, key).length).toBeGreaterThan(0);
+      }
+    }
+  });
+});

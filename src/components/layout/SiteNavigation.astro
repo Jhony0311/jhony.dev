@@ -1,5 +1,36 @@
 ---
 import { FloatingNav } from '../ui/FloatingNav';
+import { localizePath, parseLocale, stripLocalePrefix } from '../../i18n/locales';
+import { navigationFor, t } from '../../i18n/ui';
+
+const locale = parseLocale(Astro.currentLocale);
+const path = stripLocalePrefix(Astro.url.pathname);
+const navigation = navigationFor(locale).map((item) => ({
+    label: item.label,
+    href: item.href.startsWith('/#')
+        ? `${localizePath(locale, '/')}#contact`
+        : localizePath(locale, item.href),
+}));
 ---
 
-<FloatingNav client:load />
+<FloatingNav
+    client:load
+    locale={locale}
+    homeHref={localizePath(locale, '/')}
+    englishHref={localizePath('en', path)}
+    spanishHref={localizePath('es', path)}
+    navigation={navigation}
+    labels={{
+        wordmark: t(locale, 'wordmark'),
+        switchToDark: t(locale, 'switchToDark'),
+        switchToLight: t(locale, 'switchToLight'),
+        themeLightTitle: t(locale, 'themeLightTitle'),
+        themeDarkTitle: t(locale, 'themeDarkTitle'),
+        languageNav: t(locale, 'languageNav'),
+        languageEnglish: t(locale, 'languageEnglish'),
+        languageSpanish: t(locale, 'languageSpanish'),
+        switchToEnglish: t(locale, 'switchToEnglish'),
+        switchToSpanish: t(locale, 'switchToSpanish'),
+        navPrimary: t(locale, 'navPrimary'),
+    }}
+/>

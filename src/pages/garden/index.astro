@@ -3,7 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import { GardenPage } from '../../components/garden/GardenPage';
 import SiteHeader from '../../components/layout/SiteHeader.astro';
 import SiteContent from '../../components/layout/SiteContent.astro';
+import { parseLocale } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
 
+const locale = parseLocale(Astro.currentLocale);
 const search = Astro.url.searchParams;
 const stageParam = search.get('stage');
 const initialSelectedStage =
@@ -19,27 +22,23 @@ const initialSelectedTags = (search.get('tags') ?? '')
 const initialPage = Math.max(1, Number(search.get('page') ?? 1) || 1);
 ---
 
-<Layout
-    title="Garden · Jonathan Ortega"
-    description="A living digital garden of essays, notes, and snippets with maturity stages and evolving ideas."
->
+<Layout title={t(locale, 'gardenTitle')} description={t(locale, 'gardenDescription')}>
     <SiteHeader
-        eyebrow="Digital Garden"
-        titleLeading="A living map of"
-        titleMuted="ongoing work"
+        eyebrow={t(locale, 'gardenEyebrow')}
+        titleLeading={t(locale, 'gardenTitleLeading')}
+        titleMuted={t(locale, 'gardenTitleMuted')}
     >
         <p
-            class="m-0 max-w-copy font-sans text-base font-light leading-relaxed text-ink-muted"
+            class="m-0 max-w-copy font-serif text-base font-normal leading-relaxed text-text"
         >
-            This is the center of gravity for my notes, essays, and snippets.
-            Every entry reflects work in motion, with visible maturity stages
-            and last edited dates so ideas stay useful as they evolve.
+            {t(locale, 'gardenIntro')}
         </p>
     </SiteHeader>
 
     <SiteContent>
         <GardenPage
             client:load
+            locale={locale}
             initialSelectedStage={initialSelectedStage}
             initialSelectedTags={initialSelectedTags}
             initialPage={initialPage}
