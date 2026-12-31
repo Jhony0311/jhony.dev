@@ -115,25 +115,9 @@
   --text-post-hero-fluid: clamp(2.9rem, 7vw, 5.75rem);
   --text-post-hero-fluid--line-height: 0.95;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
-  --color-canvas: var(--color-paper);
-  --color-canvas-subtle: var(--color-paper);
-  --color-canvas-inset: var(--color-paper-hover);
-  --color-nav: var(--color-tab-bg);
-  --color-ink-muted: var(--color-text);
-  --color-ink-faint: var(--color-label);
-  --color-line: var(--color-rule-paper);
-  --color-accent-green: var(--color-label);
-  --color-accent-green-soft: var(--color-paper-hover);
-  --color-accent-blue: var(--color-heading);
-  --color-accent-blue-soft: var(--color-paper-hover);
-  --color-accent-blue-50: var(--color-paper-hover);
   --color-stage-seedling: var(--color-caramel);
   --color-stage-budding: var(--color-sticker-pink);
   --color-stage-evergreen: var(--color-sage);
-  --shadow-nav: 4px 4px 0 var(--color-tab-shadow);
-  --shadow-card: none;
-  --shadow-elevated: none;
-  --shadow-popover: 4px 4px 0 var(--color-tab-shadow);
 }
 
 :root {

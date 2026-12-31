@@ -86,7 +86,7 @@ function renderQuote(block: GardenQuoteBlock) {
             </p>
             {block.role && <p className="m-0 mt-1 font-display text-xs text-label">{block.role}</p>}
           </div>
-          <ArrowUpRightIcon size={14} weight="bold" className="text-accent-blue" />
+          <ArrowUpRightIcon size={14} weight="bold" className="text-label" />
         </footer>
       </blockquote>
     </div>
@@ -96,7 +96,7 @@ function renderQuote(block: GardenQuoteBlock) {
 function renderCode(block: GardenCodeBlock, locale: Locale) {
   return (
     <div className={widthClass(block.width)}>
-      <section className="overflow-hidden rounded-3xl border border-rule-paper bg-paper shadow-elevated">
+      <section className="overflow-hidden rounded-3xl border border-rule-paper bg-paper">
         <div className="flex items-center justify-between gap-3 border-b border-rule-paper px-5 py-3">
           <p className="m-0 font-display text-xs font-medium uppercase tracking-wider text-label">
             {block.title ?? block.language}
@@ -175,8 +175,8 @@ function renderYoutube(block: GardenYoutubeBlock) {
 function renderComponent(block: GardenComponentBlock) {
   return (
     <div className={widthClass(block.width)}>
-      <section className="rounded-4xl border border-rule-paper bg-paper p-8 shadow-elevated">
-        <p className="mb-3 font-display text-xs font-medium uppercase tracking-wider text-accent-blue">
+      <section className="rounded-4xl border border-rule-paper bg-paper p-8">
+        <p className="mb-3 font-display text-xs font-medium uppercase tracking-wider text-label">
           {block.label}
         </p>
         <h3 className="m-0 mb-3 font-display text-2xl leading-tight tracking-tight text-heading">

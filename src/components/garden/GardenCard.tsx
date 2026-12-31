@@ -41,7 +41,7 @@ export function GardenCard({ entry, locale }: { entry: GardenEntry; locale: Loca
   return (
     <a
       href={localizePath(locale, entry.href)}
-      className="group relative block overflow-hidden rounded-lg border border-rule-paper p-6 text-inherit no-underline shadow-card transition-all duration-200 hover:border-rule-paper/60"
+      className="group relative block overflow-hidden rounded-lg border border-rule-paper p-6 text-inherit no-underline transition-all duration-200 hover:border-rule-paper/60"
     >
       <div className="relative z-10 flex flex-col gap-6">
         <div className="flex flex-col md:flex-row md:items-start md:gap-6">

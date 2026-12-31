@@ -229,7 +229,7 @@ function TagFilterGroup({
           <Popover
             placement="bottom end"
             offset={8}
-            className="w-88 rounded-xl border border-rule-paper bg-paper p-3 shadow-popover"
+            className="w-88 rounded-xl border border-rule-paper bg-paper p-3 shadow-tab"
           >
             <Dialog className="h-88 outline-none">
               <div className="mb-3 flex items-center justify-between border-b border-rule-paper pb-2">
