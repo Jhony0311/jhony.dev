@@ -1,0 +1,90 @@
+{
+  "regions": [
+    {
+      "id": "nav",
+      "kind": "chrome",
+      "pixelBox": { "x": 0, "y": 0, "w": 1280, "h": 56 },
+      "note": "white top bar with a thin black rule under it"
+    },
+    {
+      "id": "wordmark",
+      "kind": "text",
+      "pixelBox": { "x": 35, "y": 22, "w": 108, "h": 20 },
+      "note": "jhony.dev wordmark"
+    },
+    {
+      "id": "nav-garden",
+      "kind": "text",
+      "pixelBox": { "x": 973, "y": 23, "w": 61, "h": 14 },
+      "note": "Garden nav link"
+    },
+    {
+      "id": "nav-contact",
+      "kind": "text",
+      "pixelBox": { "x": 1072, "y": 23, "w": 68, "h": 14 },
+      "note": "Contact nav link"
+    },
+    {
+      "id": "nav-about",
+      "kind": "text",
+      "pixelBox": { "x": 1178, "y": 23, "w": 52, "h": 14 },
+      "note": "About nav link"
+    },
+    {
+      "id": "hero-name",
+      "kind": "text",
+      "pixelBox": { "x": 40, "y": 93, "w": 578, "h": 123 },
+      "note": "Jonathan Ortega monumental name"
+    },
+    {
+      "id": "hero-bio",
+      "kind": "text",
+      "pixelBox": { "x": 36, "y": 216, "w": 546, "h": 112 },
+      "note": "Building systems that hold shape over time. Focused on TypeScript, React, and distributed infrastructure, with a preference for durable design over clever shortcuts."
+    },
+    {
+      "id": "hero-stack",
+      "kind": "text",
+      "pixelBox": { "x": 36, "y": 328, "w": 536, "h": 28 },
+      "note": "TypeScript, React, Node.js, Distributed systems, Developer tooling"
+    },
+    {
+      "id": "hero-cobalt",
+      "kind": "chrome",
+      "pixelBox": { "x": 700, "y": 72, "w": 530, "h": 290 },
+      "note": "solid cobalt rectangle with a hard black offset shadow"
+    },
+    {
+      "id": "card-async",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": { "x": 37, "y": 383, "w": 1204, "h": 289 },
+      "note": "tall white garden card with a thick black border and hard shadow"
+    },
+    {
+      "id": "card-async-image",
+      "kind": "plate",
+      "bleed": true,
+      "pixelBox": { "x": 41, "y": 387, "w": 1182, "h": 162 },
+      "note": "painted red and black geometric illustration filling the top of the garden card"
+    },
+    {
+      "id": "card-async-title",
+      "kind": "text",
+      "pixelBox": { "x": 59, "y": 571, "w": 742, "h": 30 },
+      "note": "What changed in my async error handling this month"
+    },
+    {
+      "id": "card-async-meta",
+      "kind": "text",
+      "pixelBox": { "x": 60, "y": 616, "w": 371, "h": 23 },
+      "note": "Note, Seedling, and May 12, 2026 with small icons"
+    },
+    {
+      "id": "card-next",
+      "kind": "chrome",
+      "pixelBox": { "x": 37, "y": 684, "w": 1204, "h": 36 },
+      "note": "top edge of the next cobalt garden card peeking at the bottom of the viewport"
+    }
+  ]
+}
