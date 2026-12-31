@@ -307,7 +307,7 @@ export function GardenPostPage({ locale, entry, tagline, blocks }: GardenPostPag
       </section>
 
       {untranslated ? (
-        <div className="mx-auto mt-8 w-full max-w-[760px] px-[var(--spacing-gutter)]">
+        <div className={`${widthClass()} mt-8`}>
           <p className="m-0 border-l-2 border-label pl-4 font-serif text-[calc(var(--text-lead)-2px)] italic leading-[1.45] text-label">
             {t(locale, "untranslatedNotice")}
           </p>
