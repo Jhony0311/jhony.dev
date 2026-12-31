@@ -374,7 +374,7 @@ Chosen Dec 31 2026: dark mode with a toggle, system preference as the default. P
 ## 5. Layout Principles
 
 - **Container:** max width `82.5rem` (1320px), centered. Inline gutter `clamp(1.25rem, 0.4143rem + 3.429vw, 3.5rem)` (20px at 390, 56px at 1440).
-- **Reading measure:** entry body max `68ch`; intros and bios max `48ch` inside a door.
+- **Reading measure:** entry body uses the 760px text measure (`--measure-text`); intros and bios max `48ch` inside a door.
 - **Full-bleed fields:** navy and cream backgrounds span the viewport; content stays inside the container.
 - **Two equal doors:** on ≥ 860px the About and Garden doors are two equal columns separated by a 1px `--rule-cream` vertical line. Below 860px they stack, About first, separated by a horizontal 1px rule.
 - **Breakpoints:** `sm` 640px, `md` 860px (doors and hero columns switch), `lg` 1440px (design reference). Review widths: 1440 and 390.
@@ -644,6 +644,13 @@ Email button: hi@jhony.dev. Social icons in the footer line: X, LinkedIn (linked
 - **Code (approved by Jonathan, Dec 31 2026):** inline code and code blocks use JetBrains Mono (`--font-code`), never Space Mono. Code blocks support turning ligatures on and off for reader comfort: a small ghost text toggle in the block's header bar ("Ligatures: on/off", Big Shoulders 800 uppercase, same hover/pressed feedback as other ghost controls, `aria-pressed`), switching `font-variant-ligatures` between `normal` and `none` (plus `font-feature-settings: "calt" 0` when off). Default on; the choice is site-wide (applies to every block on the page) and persists in `localStorage`. Code colors come from the palette tokens, not a generic IDE theme.
 
 ---
+
+### 7.5 Untranslated entries (approved by Jonathan, Dec 31 2026)
+
+Spanish is the primary locale (root, no prefix); English lives under `/en/`. When a garden entry exists only in English, the Spanish pages still list it so the garden never looks empty:
+- **Rows (§4.5):** the meta footer gets an extra `EN` item after the pillar (`Code · EN · …`), Big Shoulders 800 uppercase, olive (sage in dark), same size as the meta. Not a sticker, no border, so it never competes with the stage sticker. Its `title`/accessible text: "Disponible solo en inglés".
+- **Entry page:** the Spanish URL renders the English entry with a one-line notice between the header meta block and the body, at text measure (760px): Source Serif 4 italic, `lead` size −2px, olive, left 2px olive rule, copy "Esta entrada todavía está solo en inglés." The article body gets `lang="en"`; the page chrome stays `lang="es"`. `hreflang` alternates list only locales that really exist; canonical points to the English URL until a translation exists.
+- When the translation is published, the marker and notice disappear automatically.
 
 ## 8. Dark Mode, Accessibility & Don'ts
 
