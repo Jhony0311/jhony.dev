@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon, LeafIcon, PlantIcon, TreeIcon } from "@phosphor-icons/react";
 import type { GardenEntry, GardenStage, GardenType } from "../home/home-data";
+import { gardenEntryIsUntranslatedFallback } from "../../i18n/garden-availability";
 import { localizePath, type Locale } from "../../i18n/locales";
 import { t } from "../../i18n/ui";
 
@@ -60,6 +61,20 @@ export function GardenCard({ entry, locale }: { entry: GardenEntry; locale: Loca
               <span className="font-display text-xs font-medium uppercase tracking-wider text-label">
                 {typeLabel(locale, entry.type)}
               </span>
+              {gardenEntryIsUntranslatedFallback(entry, locale) ? (
+                <>
+                  <span className="font-display text-xs text-label/60" aria-hidden="true">
+                    ·
+                  </span>
+                  <span
+                    className="font-display text-xs font-extrabold uppercase tracking-wider text-label"
+                    title={t(locale, "untranslatedMarker")}
+                    aria-label={t(locale, "untranslatedMarker")}
+                  >
+                    EN
+                  </span>
+                </>
+              ) : null}
             </div>
 
             <div className="flex items-center gap-2 md:justify-end">

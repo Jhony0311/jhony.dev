@@ -1,6 +1,6 @@
 ---
 import { FloatingNav } from '../ui/FloatingNav';
-import { localesForPath } from '../../i18n/garden-availability';
+import { renderedLocalesForPath } from '../../i18n/garden-availability';
 import {
     localizePath,
     parseLocale,
@@ -12,7 +12,7 @@ import { navigationFor, t } from '../../i18n/ui';
 const locale = parseLocale(Astro.currentLocale);
 const path = stripLocalePrefix(Astro.url.pathname);
 const search = Astro.url.search;
-const availableLocales = localesForPath(path);
+const availableLocales = renderedLocalesForPath(path);
 const navigation = navigationFor(locale).map((item) => ({
     label: item.label,
     href: item.href.startsWith('/#')

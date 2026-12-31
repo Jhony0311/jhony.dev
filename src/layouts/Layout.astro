@@ -11,7 +11,7 @@ import {
     stripLocalePrefix,
 } from '../i18n/locales';
 import { t } from '../i18n/ui';
-import { localesForPath } from '../i18n/garden-availability';
+import { localesForPath, pageCanonical } from '../i18n/garden-availability';
 
 interface Props {
     title?: string;
@@ -25,10 +25,8 @@ const {
 } = Astro.props;
 const path = stripLocalePrefix(Astro.url.pathname);
 const availableLocales = localesForPath(path);
-const canonicalPath = absoluteUrl(
-    localizePath(locale, path),
-    Astro.site?.href ?? 'https://jhony.dev',
-);
+const site = Astro.site?.href ?? 'https://jhony.dev';
+const canonicalPath = pageCanonical(path, locale, site);
 const defaultAlternate = availableLocales.includes(defaultLocale)
     ? defaultLocale
     : availableLocales[0];
@@ -98,10 +96,7 @@ const defaultAlternate = availableLocales.includes(defaultLocale)
                     <link
                         rel="alternate"
                         hreflang={code}
-                        href={absoluteUrl(
-                            localizePath(code, path),
-                            Astro.site?.href ?? 'https://jhony.dev',
-                        )}
+                        href={absoluteUrl(localizePath(code, path), site)}
                     />
                 ))
         }
@@ -110,10 +105,7 @@ const defaultAlternate = availableLocales.includes(defaultLocale)
                 <link
                     rel="alternate"
                     hreflang="x-default"
-                    href={absoluteUrl(
-                        localizePath(defaultAlternate, path),
-                        Astro.site?.href ?? 'https://jhony.dev',
-                    )}
+                    href={absoluteUrl(localizePath(defaultAlternate, path), site)}
                 />
             ) : null
         }

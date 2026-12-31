@@ -8,6 +8,7 @@ import {
 import type { GardenEntry, GardenStage, GardenType } from "../home/home-data";
 import { STAGE_META, stageLabel } from "./GardenCard";
 import { CodeLigatureToggle } from "./CodeLigatureToggle";
+import { gardenEntryIsUntranslatedFallback } from "../../i18n/garden-availability";
 import { localizePath, type Locale } from "../../i18n/locales";
 import { t } from "../../i18n/ui";
 import {
@@ -229,6 +230,9 @@ function renderBlock(block: GardenDetailBlock, locale: Locale) {
 }
 
 export function GardenPostPage({ locale, entry, tagline, blocks }: GardenPostPageProps) {
+  const untranslated = gardenEntryIsUntranslatedFallback(entry, locale);
+  const contentLang = untranslated ? "en" : undefined;
+
   return (
     <article className="bg-paper">
       <section className="border-b border-rule-paper/60 bg-paper">
@@ -246,11 +250,19 @@ export function GardenPostPage({ locale, entry, tagline, blocks }: GardenPostPag
               {typeLabel(locale, entry.type)}
             </p>
 
-            <h1 className="m-0 max-w-full font-display text-post-hero-fluid font-bold tracking-tighter text-heading">
+            <h1
+              lang={contentLang}
+              className="m-0 max-w-full font-display text-post-hero-fluid font-bold tracking-tighter text-heading"
+            >
               {entry.title}
             </h1>
 
-            <p className="mt-6 max-w-copy font-serif text-lg leading-8 text-text">{tagline}</p>
+            <p
+              lang={contentLang}
+              className="mt-6 max-w-copy font-serif text-lg leading-8 text-text"
+            >
+              {tagline}
+            </p>
           </div>
 
           <aside className="flex min-w-0 flex-col gap-4 border-t border-rule-paper pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
@@ -294,7 +306,15 @@ export function GardenPostPage({ locale, entry, tagline, blocks }: GardenPostPag
         </div>
       </section>
 
-      <section className="flex flex-col gap-12 py-12">
+      {untranslated ? (
+        <div className="mx-auto mt-8 w-full max-w-[760px] px-[var(--spacing-gutter)]">
+          <p className="m-0 border-l-2 border-label pl-4 font-serif text-[calc(var(--text-lead)-2px)] italic leading-[1.45] text-label">
+            {t(locale, "untranslatedNotice")}
+          </p>
+        </div>
+      ) : null}
+
+      <section lang={contentLang} className="flex flex-col gap-12 py-12">
         {blocks.map((block, index) => (
           <div key={`${entry.href}-${index}`}>{renderBlock(block, locale)}</div>
         ))}
