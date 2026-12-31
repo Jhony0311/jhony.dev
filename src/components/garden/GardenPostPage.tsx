@@ -86,7 +86,7 @@ function renderQuote(block: GardenQuoteBlock) {
             </p>
             {block.role && <p className="m-0 mt-1 font-display text-xs text-label">{block.role}</p>}
           </div>
-          <ArrowUpRightIcon size={14} weight="bold" className="text-label" />
+          <ArrowUpRightIcon size={14} weight="bold" className="text-accent" />
         </footer>
       </blockquote>
     </div>
@@ -176,7 +176,7 @@ function renderComponent(block: GardenComponentBlock) {
   return (
     <div className={widthClass(block.width)}>
       <section className="rounded-4xl border border-rule-paper bg-paper p-8">
-        <p className="mb-3 font-display text-xs font-medium uppercase tracking-wider text-label">
+        <p className="mb-3 font-display text-xs font-medium uppercase tracking-wider text-accent">
           {block.label}
         </p>
         <h3 className="m-0 mb-3 font-display text-2xl leading-tight tracking-tight text-heading">
