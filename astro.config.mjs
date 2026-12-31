@@ -21,8 +21,8 @@ if (!SANITY_PROJECT_ID || !SANITY_DATASET) {
 export default defineConfig({
   site: "https://jhony.dev",
   i18n: {
-    defaultLocale: "en",
-    locales: ["en", "es"],
+    defaultLocale: "es",
+    locales: ["es", "en"],
     routing: {
       prefixDefaultLocale: false,
     },

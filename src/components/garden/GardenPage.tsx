@@ -10,7 +10,8 @@ import {
 } from "@phosphor-icons/react";
 import { Button, Dialog, DialogTrigger, Popover } from "react-aria-components";
 import { GardenCard, stageLabel } from "./GardenCard";
-import { gardenEntries, type GardenStage, type GardenType } from "../home/home-data";
+import { type GardenStage, type GardenType } from "../home/home-data";
+import { gardenEntriesFor } from "../../i18n/garden-availability";
 import { localizePath, type Locale } from "../../i18n/locales";
 import { t } from "../../i18n/ui";
 
@@ -38,7 +39,6 @@ type GardenPageProps = {
 };
 
 const STAGE_OPTIONS: readonly GardenStage[] = ["Seedling", "Budding", "Evergreen"];
-const ALL_TAGS = Array.from(new Set(gardenEntries.flatMap((entry) => entry.tags))).sort();
 const CATEGORY_SEGMENT_BY_TYPE: Record<GardenType, string> = {
   Essay: "essay",
   Note: "note",
@@ -88,7 +88,11 @@ function parseTypeFromPathname(pathname: string): FilterOption {
   return TYPE_BY_CATEGORY_SEGMENT[categorySegment] ?? ALL_FILTER;
 }
 
-function parseStateFromLocation(pathname: string, search: string): GardenFilterState {
+function parseStateFromLocation(
+  pathname: string,
+  search: string,
+  allowedTags: readonly string[],
+): GardenFilterState {
   const params = new URLSearchParams(search);
 
   const selectedType = parseTypeFromPathname(pathname);
@@ -98,7 +102,7 @@ function parseStateFromLocation(pathname: string, search: string): GardenFilterS
   const selectedTags = (params.get(TAGS_PARAM) ?? "")
     .split(",")
     .map((tag) => tag.trim())
-    .filter((tag) => tag.length > 0 && ALL_TAGS.includes(tag));
+    .filter((tag) => tag.length > 0 && allowedTags.includes(tag));
 
   return {
     selectedType,
@@ -153,8 +157,8 @@ function FilterGroup({
               className={[
                 "rounded-full px-3 py-1.5 font-display text-xs transition-all duration-200 active:-translate-y-px",
                 isActive
-                  ? "bg-accent-blue text-canvas ring-1 ring-accent-blue/20"
-                  : "bg-paper-hover text-text ring-1 ring-rule-paper hover:bg-accent-blue-soft hover:text-accent-blue",
+                  ? "bg-heading text-paper ring-1 ring-heading/20"
+                  : "bg-paper-hover text-text ring-1 ring-rule-paper hover:bg-paper-hover hover:text-heading",
               ].join(" ")}
             >
               {renderOption ? renderOption(option) : option}
@@ -199,7 +203,7 @@ function TagFilterGroup({
               {visibleTags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-full bg-accent-blue-soft px-2 py-1 font-display text-xs text-accent-blue ring-1 ring-accent-blue/30"
+                  className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-2 py-1 font-display text-xs text-heading ring-1 ring-rule-paper"
                 >
                   {tag}
                 </span>
@@ -216,7 +220,7 @@ function TagFilterGroup({
 
         <DialogTrigger>
           <Button
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper-hover text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue active:-translate-y-px"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper-hover text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading active:-translate-y-px"
             aria-label={t(locale, "adjustTagFilters")}
           >
             <SlidersHorizontalIcon size={14} weight="bold" />
@@ -237,7 +241,7 @@ function TagFilterGroup({
                   <button
                     type="button"
                     onClick={onClearTags}
-                    className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-2 py-1 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue active:-translate-y-px"
+                    className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-2 py-1 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading active:-translate-y-px"
                   >
                     <XIcon size={10} weight="bold" />
                     {t(locale, "clearTags")}
@@ -257,8 +261,8 @@ function TagFilterGroup({
                       className={[
                         "inline-flex items-center rounded-full px-2.5 py-1 font-display text-xs ring-1 transition-all duration-200 active:-translate-y-px",
                         isSelected
-                          ? "bg-accent-blue-soft text-accent-blue ring-accent-blue/25"
-                          : "bg-paper-hover text-text ring-rule-paper hover:bg-accent-blue-soft hover:text-accent-blue",
+                          ? "bg-paper-hover text-heading ring-rule-paper"
+                          : "bg-paper-hover text-text ring-rule-paper hover:bg-paper-hover hover:text-heading",
                       ].join(" ")}
                     >
                       {tag}
@@ -303,7 +307,11 @@ export function GardenPage({
     return () => clearTimeout(timeout);
   }, []);
 
-  const allTags = useMemo(() => ALL_TAGS, []);
+  const localeEntries = useMemo(() => gardenEntriesFor(locale), [locale]);
+  const allTags = useMemo(
+    () => Array.from(new Set(localeEntries.flatMap((entry) => entry.tags))).sort(),
+    [localeEntries],
+  );
 
   function selectType(value: string) {
     if (isGardenType(value) || value === ALL_FILTER) {
@@ -331,7 +339,7 @@ export function GardenPage({
   }
 
   const filteredEntries = useMemo(() => {
-    return gardenEntries.filter((entry) => {
+    return localeEntries.filter((entry) => {
       const typePass = selectedType === ALL_FILTER || entry.type === selectedType;
       const stagePass = selectedStage === ALL_FILTER || entry.stage === selectedStage;
       const tagPass =
@@ -339,7 +347,7 @@ export function GardenPage({
 
       return typePass && stagePass && tagPass;
     });
-  }, [selectedType, selectedStage, selectedTags]);
+  }, [localeEntries, selectedType, selectedStage, selectedTags]);
 
   const pageCount = Math.max(1, Math.ceil(filteredEntries.length / ITEMS_PER_PAGE));
   const clampedPage = Math.min(page, pageCount);
@@ -382,7 +390,11 @@ export function GardenPage({
 
   useEffect(() => {
     const onPopState = () => {
-      const state = parseStateFromLocation(window.location.pathname, window.location.search);
+      const state = parseStateFromLocation(
+        window.location.pathname,
+        window.location.search,
+        allTags,
+      );
       setSelectedType(state.selectedType);
       setSelectedStage(state.selectedStage);
       setSelectedTags(state.selectedTags);
@@ -391,7 +403,7 @@ export function GardenPage({
 
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+  }, [allTags]);
 
   return (
     <div className="mx-auto w-full max-w-site px-[var(--spacing-gutter)] py-14">
@@ -456,7 +468,7 @@ export function GardenPage({
               setSelectedTags([]);
               setPage(1);
             }}
-            className="rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue active:-translate-y-px"
+            className="rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading active:-translate-y-px"
           >
             {t(locale, "resetFilters")}
           </button>
@@ -468,11 +480,13 @@ export function GardenPage({
       ) : paginatedEntries.length === 0 ? (
         <div className="rounded-lg border border-rule-paper bg-paper p-10 text-center">
           <p className="m-0 mb-2 font-display text-sm font-medium text-heading">
-            {t(locale, "noEntries")}
+            {localeEntries.length === 0 ? t(locale, "gardenEmpty") : t(locale, "noEntries")}
           </p>
-          <p className="m-0 font-serif text-sm font-light leading-relaxed text-text">
-            {t(locale, "noEntriesHint")}
-          </p>
+          {localeEntries.length === 0 ? null : (
+            <p className="m-0 font-serif text-sm font-light leading-relaxed text-text">
+              {t(locale, "noEntriesHint")}
+            </p>
+          )}
         </div>
       ) : (
         <div className="flex flex-col gap-4">
@@ -488,7 +502,7 @@ export function GardenPage({
             type="button"
             onClick={() => setPage(Math.max(1, clampedPage - 1))}
             disabled={clampedPage === 1}
-            className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ArrowLeftIcon size={12} weight="bold" />
             {t(locale, "paginationPrev")}
@@ -502,8 +516,8 @@ export function GardenPage({
               className={[
                 "h-8 min-w-8 rounded-full px-2 font-display text-xs ring-1 transition-all duration-200 active:-translate-y-px",
                 pageNumber === clampedPage
-                  ? "bg-accent-blue text-canvas ring-accent-blue/20"
-                  : "bg-paper-hover text-text ring-rule-paper hover:bg-accent-blue-soft hover:text-accent-blue",
+                  ? "bg-heading text-paper ring-heading/20"
+                  : "bg-paper-hover text-text ring-rule-paper hover:bg-paper-hover hover:text-heading",
               ].join(" ")}
             >
               {pageNumber}
@@ -514,7 +528,7 @@ export function GardenPage({
             type="button"
             onClick={() => setPage(Math.min(pageCount, clampedPage + 1))}
             disabled={clampedPage === pageCount}
-            className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t(locale, "paginationNext")}
             <ArrowRightIcon size={12} weight="bold" />

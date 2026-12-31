@@ -43,8 +43,9 @@
   --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
   --font-sticker: "Space Mono", ui-monospace, monospace;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
   --font-sans: "Source Serif 4", Georgia, serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Fluid type (390 → 1440) */
   --text-poster: clamp(5.5rem, 0.5786rem + 20.19vw, 18.75rem);
@@ -84,6 +85,7 @@
   --breakpoint-md: 53.75rem;
 
   /* Shape & depth */
+  --radius-*: initial;
   --radius-none: 0px;
   --shadow-sticker: 3px 3px 0 var(--color-sticker-shadow);
   --shadow-tab: 4px 4px 0 var(--color-tab-shadow);
@@ -190,7 +192,15 @@ a {
 code,
 pre,
 kbd {
-  font-family: var(--font-sticker);
+  font-family: var(--font-code);
+  font-variant-ligatures: normal;
+}
+
+html[data-ligatures="off"] code,
+html[data-ligatures="off"] pre,
+html[data-ligatures="off"] kbd {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
 }
 
 h1,

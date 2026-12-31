@@ -2,8 +2,16 @@
 import '../styles/global.css';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import SiteNavigation from '../components/layout/SiteNavigation.astro';
-import { locales, localizePath, parseLocale, stripLocalePrefix } from '../i18n/locales';
+import {
+    absoluteUrl,
+    defaultLocale,
+    locales,
+    localizePath,
+    parseLocale,
+    stripLocalePrefix,
+} from '../i18n/locales';
 import { t } from '../i18n/ui';
+import { localesForPath } from '../i18n/garden-availability';
 
 interface Props {
     title?: string;
@@ -16,7 +24,14 @@ const {
     description = t(locale, 'siteDescription'),
 } = Astro.props;
 const path = stripLocalePrefix(Astro.url.pathname);
-const canonicalPath = localizePath(locale, path);
+const availableLocales = localesForPath(path);
+const canonicalPath = absoluteUrl(
+    localizePath(locale, path),
+    Astro.site?.href ?? 'https://jhony.dev',
+);
+const defaultAlternate = availableLocales.includes(defaultLocale)
+    ? defaultLocale
+    : availableLocales[0];
 ---
 
 <!doctype html>
@@ -59,23 +74,49 @@ const canonicalPath = localizePath(locale, path);
         <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <script is:inline>
+            (function () {
+                var stored = null;
+                try {
+                    stored = localStorage.getItem('code-ligatures');
+                } catch (e) {}
+                document.documentElement.dataset.ligatures =
+                    stored === 'off' ? 'off' : 'on';
+            })();
+        </script>
         <link
-            href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@700&display=swap"
             rel="stylesheet"
         />
         <meta name="description" content={description} />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
         {
-            locales.map((code) => (
+            locales
+                .filter((code) => availableLocales.includes(code))
+                .map((code) => (
+                    <link
+                        rel="alternate"
+                        hreflang={code}
+                        href={absoluteUrl(
+                            localizePath(code, path),
+                            Astro.site?.href ?? 'https://jhony.dev',
+                        )}
+                    />
+                ))
+        }
+        {
+            defaultAlternate ? (
                 <link
                     rel="alternate"
-                    hreflang={code}
-                    href={localizePath(code, path)}
+                    hreflang="x-default"
+                    href={absoluteUrl(
+                        localizePath(defaultAlternate, path),
+                        Astro.site?.href ?? 'https://jhony.dev',
+                    )}
                 />
-            ))
+            ) : null
         }
-        <link rel="alternate" hreflang="x-default" href={localizePath('en', path)} />
         <link rel="canonical" href={canonicalPath} />
     </head>
     <body>

@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AboutPage from '../../components/page/AboutPage.astro';
+import { parseLocale } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+
+const locale = parseLocale(Astro.currentLocale);
+---
+
+<Layout title={t(locale, 'aboutTitle')} description={t(locale, 'aboutDescription')}>
+    <AboutPage locale={locale} />
+</Layout>

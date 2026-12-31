@@ -1,13 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { GardenPostPage } from '../components/garden/GardenPostPage';
-import { gardenEntries } from '../components/home/home-data';
 import { getGardenPostDetail } from '../components/garden/garden-post-data';
+import { gardenEntriesFor } from '../i18n/garden-availability';
 import { parseLocale } from '../i18n/locales';
 import { t } from '../i18n/ui';
 
 export function getStaticPaths() {
-    return gardenEntries.map((entry) => {
+    return gardenEntriesFor('es').map((entry) => {
         const slug = entry.href.split('/').filter(Boolean).at(-1) ?? '';
 
         return {
@@ -18,7 +18,7 @@ export function getStaticPaths() {
 
 const locale = parseLocale(Astro.currentLocale);
 const { slug } = Astro.params;
-const entry = gardenEntries.find((item) => item.href.endsWith(`/${slug}`));
+const entry = gardenEntriesFor(locale).find((item) => item.href.endsWith(`/${slug}`));
 
 if (!entry) {
     throw new Error(`Garden post not found: ${slug}`);
@@ -32,6 +32,7 @@ const detail = getGardenPostDetail(entry);
     description={detail.tagline}
 >
     <GardenPostPage
+        client:load
         locale={locale}
         entry={entry}
         tagline={detail.tagline}

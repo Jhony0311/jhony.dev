@@ -1,22 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { localizePath, parseLocale, stripLocalePrefix } from "./locales";
+import { absoluteUrl, localizePath, parseLocale, stripLocalePrefix } from "./locales";
 
 describe("locale paths", () => {
-  it("keeps English unprefixed and prefixes Spanish", () => {
-    expect(localizePath("en", "/about")).toBe("/about");
-    expect(localizePath("es", "/about")).toBe("/es/about");
-    expect(localizePath("es", "/")).toBe("/es/");
-    expect(localizePath("en", "/es/garden")).toBe("/garden");
+  it("keeps Spanish unprefixed and prefixes English", () => {
+    expect(localizePath("es", "/about")).toBe("/about");
+    expect(localizePath("en", "/about")).toBe("/en/about");
+    expect(localizePath("en", "/")).toBe("/en/");
+    expect(localizePath("es", "/en/garden")).toBe("/garden");
+    expect(localizePath("en", "/garden?stage=Budding")).toBe("/en/garden?stage=Budding");
   });
 
-  it("strips the Spanish prefix", () => {
-    expect(stripLocalePrefix("/es/garden/essay")).toBe("/garden/essay");
-    expect(stripLocalePrefix("/es")).toBe("/");
+  it("strips the English prefix", () => {
+    expect(stripLocalePrefix("/en/garden/essay")).toBe("/garden/essay");
+    expect(stripLocalePrefix("/en")).toBe("/");
     expect(stripLocalePrefix("/about")).toBe("/about");
   });
 
-  it("falls back to English for unknown locales", () => {
-    expect(parseLocale("fr")).toBe("en");
-    expect(parseLocale("es")).toBe("es");
+  it("falls back to Spanish for unknown locales", () => {
+    expect(parseLocale("fr")).toBe("es");
+    expect(parseLocale("en")).toBe("en");
+  });
+
+  it("builds canonical URLs on jhony.dev", () => {
+    expect(absoluteUrl("/about")).toBe("https://jhony.dev/about");
+    expect(absoluteUrl("/en/")).toBe("https://jhony.dev/en/");
   });
 });

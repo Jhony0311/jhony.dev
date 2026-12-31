@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 import { useTheme } from "../../hooks/useTheme";
 import type { Locale } from "../../i18n/locales";
@@ -44,12 +44,20 @@ export function FloatingNav({
 }: FloatingNavProps) {
   const [{ isDark }, setTheme] = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const search = useSyncExternalStore(
+    () => () => {},
+    () => window.location.search,
+    () => "",
+  );
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 16);
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
+
+  const englishSwitchHref = `${englishHref.split("?")[0]}${search}`;
+  const spanishSwitchHref = `${spanishHref.split("?")[0]}${search}`;
 
   function toggleTheme() {
     setTheme(isDark ? "light" : "dark");
@@ -61,7 +69,7 @@ export function FloatingNav({
         aria-label={labels.navPrimary}
         className={[
           "flex flex-wrap items-center justify-between gap-2 rounded-full px-5 py-2.5",
-          scrolled ? "bg-nav shadow-nav" : "bg-nav ring-1 ring-line",
+          scrolled ? "bg-tab-bg shadow-tab" : "bg-tab-bg ring-1 ring-rule-paper",
         ].join(" ")}
       >
         <a
@@ -84,7 +92,7 @@ export function FloatingNav({
 
           <nav aria-label={labels.languageNav} className="flex items-center gap-1">
             <a
-              href={englishHref}
+              href={englishSwitchHref}
               hrefLang="en"
               lang="en"
               aria-label={labels.switchToEnglish}
@@ -94,7 +102,7 @@ export function FloatingNav({
               {labels.languageEnglish}
             </a>
             <a
-              href={spanishHref}
+              href={spanishSwitchHref}
               hrefLang="es"
               lang="es"
               aria-label={labels.switchToSpanish}

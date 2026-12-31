@@ -1,24 +1,40 @@
 ---
 import { FloatingNav } from '../ui/FloatingNav';
-import { localizePath, parseLocale, stripLocalePrefix } from '../../i18n/locales';
+import { localesForPath } from '../../i18n/garden-availability';
+import {
+    localizePath,
+    parseLocale,
+    stripLocalePrefix,
+    withSearch,
+} from '../../i18n/locales';
 import { navigationFor, t } from '../../i18n/ui';
 
 const locale = parseLocale(Astro.currentLocale);
 const path = stripLocalePrefix(Astro.url.pathname);
+const search = Astro.url.search;
+const availableLocales = localesForPath(path);
 const navigation = navigationFor(locale).map((item) => ({
     label: item.label,
     href: item.href.startsWith('/#')
         ? `${localizePath(locale, '/')}#contact`
         : localizePath(locale, item.href),
 }));
+
+function switcherHref(target: 'en' | 'es'): string {
+    if (!availableLocales.includes(target)) {
+        return withSearch(localizePath(target, '/garden'), search);
+    }
+
+    return withSearch(localizePath(target, path), search);
+}
 ---
 
 <FloatingNav
     client:load
     locale={locale}
     homeHref={localizePath(locale, '/')}
-    englishHref={localizePath('en', path)}
-    spanishHref={localizePath('es', path)}
+    englishHref={switcherHref('en')}
+    spanishHref={switcherHref('es')}
     navigation={navigation}
     labels={{
         wordmark: t(locale, 'wordmark'),

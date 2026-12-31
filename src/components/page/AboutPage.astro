@@ -1,17 +1,19 @@
 ---
-import Layout from '../../layouts/Layout.astro';
 import { ArrowUpRightIcon } from '@phosphor-icons/react';
-import { PillLink } from '../../components/ui/PillLink';
-import SiteHeader from '../../components/layout/SiteHeader.astro';
-import SiteContent from '../../components/layout/SiteContent.astro';
-import { parseLocale } from '../../i18n/locales';
+import { PillLink } from '../ui/PillLink';
+import SiteHeader from '../layout/SiteHeader.astro';
+import SiteContent from '../layout/SiteContent.astro';
+import type { Locale } from '../../i18n/locales';
 import { t } from '../../i18n/ui';
 
-const locale = parseLocale(Astro.currentLocale);
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
 ---
 
-<Layout title={t(locale, 'aboutTitle')} description={t(locale, 'aboutDescription')}>
-    <SiteHeader
+<SiteHeader
         eyebrow={t(locale, 'aboutEyebrow')}
         titleLeading={t(locale, 'homeTitleLeading')}
         titleMuted={t(locale, 'homeTitleMuted')}
@@ -52,27 +54,27 @@ const locale = parseLocale(Astro.currentLocale);
 
                 <div class="flex flex-wrap gap-2">
                     <span
-                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-accent-blue-soft hover:text-accent-blue"
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
                     >
                         TypeScript
                     </span>
                     <span
-                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-accent-blue-soft hover:text-accent-blue"
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
                     >
                         React
                     </span>
                     <span
-                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-accent-blue-soft hover:text-accent-blue"
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
                     >
                         Node.js
                     </span>
                     <span
-                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-accent-blue-soft hover:text-accent-blue"
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
                     >
                         Distributed systems
                     </span>
                     <span
-                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-accent-blue-soft hover:text-accent-blue"
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
                     >
                         Developer tooling
                     </span>
@@ -83,8 +85,6 @@ const locale = parseLocale(Astro.currentLocale);
 
     <SiteContent>
         <section class="relative overflow-hidden">
-            <div class="about-radial" aria-hidden="true"></div>
-
             <div class="mx-auto w-full max-w-site px-5 pb-20 sm:px-[var(--spacing-gutter)]">
                 <div
                     class="grid grid-cols-1 gap-12 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
@@ -340,7 +340,6 @@ const locale = parseLocale(Astro.currentLocale);
             </div>
         </section>
     </SiteContent>
-</Layout>
 
 <style>
     .timeline-list {
@@ -363,8 +362,8 @@ const locale = parseLocale(Astro.currentLocale);
         width: var(--timeline-line-width);
         background-color: color-mix(
             in srgb,
-            var(--color-accent-green) 70%,
-            var(--color-line)
+            var(--color-label) 70%,
+            var(--color-rule-paper)
         );
         opacity: 1;
         border-radius: 9999px;
@@ -394,35 +393,13 @@ const locale = parseLocale(Astro.currentLocale);
         width: 1rem;
         height: 1rem;
         border-radius: 9999px;
-        border: 2px solid var(--color-accent-green);
-        background-color: var(--color-canvas);
-        box-shadow: 0 0 0 2px var(--color-canvas-subtle);
+        border: 2px solid var(--color-label);
+        background-color: var(--color-paper);
+        box-shadow: 0 0 0 2px var(--color-paper);
     }
 
     .timeline-item-current .timeline-dot {
-        background-color: var(--color-accent-green);
-    }
-
-    .about-radial {
-        position: absolute;
-        top: -6rem;
-        right: -9rem;
-        width: 30rem;
-        height: 30rem;
-        pointer-events: none;
-        border-radius: 9999px;
-        background:
-            radial-gradient(
-                circle at 30% 30%,
-                var(--color-accent-green-soft),
-                transparent 62%
-            ),
-            radial-gradient(
-                circle at 70% 70%,
-                var(--color-accent-blue-soft),
-                transparent 55%
-            );
-        opacity: 0.9;
+        background-color: var(--color-label);
     }
 
     .facts-bento-grid {
@@ -438,8 +415,8 @@ const locale = parseLocale(Astro.currentLocale);
         min-height: 19rem;
         overflow: hidden;
         border-radius: 1rem;
-        border: 1px solid var(--color-line);
-        background-color: var(--color-canvas);
+        border: 1px solid var(--color-rule-paper);
+        background-color: var(--color-paper);
         transition:
             transform 0.25s ease,
             border-color 0.25s ease,
@@ -450,10 +427,10 @@ const locale = parseLocale(Astro.currentLocale);
         transform: translateY(-2px);
         border-color: color-mix(
             in srgb,
-            var(--color-accent-blue) 40%,
-            var(--color-line)
+            var(--color-heading) 40%,
+            var(--color-rule-paper)
         );
-        background-color: var(--color-canvas-subtle);
+        background-color: var(--color-paper);
     }
 
     .fact-bento-image {
@@ -461,7 +438,7 @@ const locale = parseLocale(Astro.currentLocale);
         height: 100%;
         object-fit: cover;
         display: block;
-        border-bottom: 1px solid var(--color-line);
+        border-bottom: 1px solid var(--color-rule-paper);
     }
 
     .fact-bento-media {
@@ -469,8 +446,8 @@ const locale = parseLocale(Astro.currentLocale);
         overflow: hidden;
         background: linear-gradient(
             140deg,
-            var(--color-canvas-inset),
-            var(--color-canvas-subtle)
+            var(--color-paper-hover),
+            var(--color-paper)
         );
     }
 
@@ -484,7 +461,7 @@ const locale = parseLocale(Astro.currentLocale);
         font-size: 0.68rem;
         text-transform: uppercase;
         letter-spacing: 0.18em;
-        color: var(--color-accent-green);
+        color: var(--color-label);
     }
 
     .fact-bento-text {
@@ -554,12 +531,6 @@ const locale = parseLocale(Astro.currentLocale);
         .timeline-dot {
             grid-row: 1 / span 2;
             margin-top: 0.06rem;
-        }
-
-        .about-radial {
-            right: -10rem;
-            width: 24rem;
-            height: 24rem;
         }
 
         .fact-bento-card {

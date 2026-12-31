@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { gardenEntries } from "./home-data";
 import { GardenCard } from "../garden/GardenCard";
 import { PillLink } from "../ui/PillLink";
+import { gardenEntriesFor } from "../../i18n/garden-availability";
 import { localizePath, type Locale } from "../../i18n/locales";
 import { t } from "../../i18n/ui";
 
@@ -22,7 +22,7 @@ function GardenSkeleton() {
 
 export function HomeGardenSection({ locale }: { locale: Locale }) {
   const [loading, setLoading] = useState(true);
-  const previewEntries = gardenEntries.slice(0, 4);
+  const previewEntries = gardenEntriesFor(locale).slice(0, 4);
 
   useEffect(() => {
     const timeout = setTimeout(() => setLoading(false), 600);
@@ -50,6 +50,8 @@ export function HomeGardenSection({ locale }: { locale: Locale }) {
 
         {loading ? (
           <GardenSkeleton />
+        ) : previewEntries.length === 0 ? (
+          <p className="m-0 font-serif text-body text-text">{t(locale, "gardenEmpty")}</p>
         ) : (
           <div className="flex flex-col gap-4">
             {previewEntries.map((entry) => (

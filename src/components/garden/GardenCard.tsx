@@ -1,6 +1,5 @@
 import { ArrowUpRightIcon, LeafIcon, PlantIcon, TreeIcon } from "@phosphor-icons/react";
 import type { GardenEntry, GardenStage, GardenType } from "../home/home-data";
-import { GardenCardDecoration } from "../home/GardenCardDecoration";
 import { localizePath, type Locale } from "../../i18n/locales";
 import { t } from "../../i18n/ui";
 
@@ -44,22 +43,14 @@ export function GardenCard({ entry, locale }: { entry: GardenEntry; locale: Loca
       href={localizePath(locale, entry.href)}
       className="group relative block overflow-hidden rounded-lg border border-rule-paper p-6 text-inherit no-underline shadow-card transition-all duration-200 hover:border-rule-paper/60"
     >
-      <GardenCardDecoration stage={entry.stage} />
-
       <div className="relative z-10 flex flex-col gap-6">
         <div className="flex flex-col md:flex-row md:items-start md:gap-6">
           <div className="min-w-0 flex-1">
-            <h3
-              lang={locale === "es" ? "en" : undefined}
-              className="m-0 mb-3 font-display text-lg font-semibold leading-snug text-heading transition-colors duration-200 group-hover:text-heading"
-            >
+            <h3 className="m-0 mb-3 font-display text-lg font-semibold leading-snug text-heading transition-colors duration-200 group-hover:text-heading">
               {entry.title}
             </h3>
 
-            <p
-              lang={locale === "es" ? "en" : undefined}
-              className="mb-4 max-w-narrative font-serif text-sm font-normal leading-relaxed text-text"
-            >
+            <p className="mb-4 max-w-narrative font-serif text-sm font-normal leading-relaxed text-text">
               {entry.summary}
             </p>
           </div>

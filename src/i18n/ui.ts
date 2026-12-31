@@ -91,7 +91,9 @@ export const ui = {
     footerLinks: "Footer links",
     copyright: "© {year} Jonathan Ortega",
     youtubeEmbed: "YouTube embed",
-    untranslatedContent: "This garden entry is still in English.",
+    gardenEmpty: "No garden entries are available in this language yet.",
+    ligaturesOn: "Ligatures: on",
+    ligaturesOff: "Ligatures: off",
   },
   es: {
     siteTitle: "Jonathan Ortega · Ingeniero de software",
@@ -183,7 +185,9 @@ export const ui = {
     footerLinks: "Enlaces del pie",
     copyright: "© {year} Jonathan Ortega",
     youtubeEmbed: "Video de YouTube",
-    untranslatedContent: "Esta entrada del jardín sigue en inglés.",
+    gardenEmpty: "Todavía no hay entradas del jardín en este idioma.",
+    ligaturesOn: "Ligaduras: sí",
+    ligaturesOff: "Ligaduras: no",
   },
 } as const;
 
