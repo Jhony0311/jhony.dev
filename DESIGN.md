@@ -125,8 +125,9 @@ Field-dark against paper-dark is only 1.40:1 in luminance. The alternation reads
 | Display: poster name, section titles, door titles, pillar names, row titles, buttons, nav, labels | **Big Shoulders Display** | 700, 800, 900 | Google Fonts |
 | Reading: paragraphs, bios, entry body, timeline descriptions | **Source Serif 4** (optical size auto) | 400, 600 | Google Fonts |
 | Sticker text only | **Space Mono** | 700 | Google Fonts |
+| Code (inline and blocks) only | **JetBrains Mono** | 400, 700 | Google Fonts |
 
-Load with `display=swap`. Fallbacks: `"Big Shoulders Display", "Arial Narrow", sans-serif`; `"Source Serif 4", Georgia, serif`; `"Space Mono", ui-monospace, monospace`. Remove Inter and JetBrains Mono from `Layout.astro` and `global.css`.
+Load with `display=swap`. Fallbacks: `"Big Shoulders Display", "Arial Narrow", sans-serif`; `"Source Serif 4", Georgia, serif`; `"Space Mono", ui-monospace, monospace`; `"JetBrains Mono", ui-monospace, monospace`. Remove Inter from `Layout.astro` and `global.css`.
 
 **Case & tracking:** Big Shoulders Display is set in UPPERCASE everywhere except the header wordmark fallback "jhony.dev" (lowercase). Display tracking `0.005em` to `0.02em`; labels and nav `0.12em`–`0.16em`. Source Serif 4 is sentence case, tracking normal.
 
@@ -433,6 +434,7 @@ Chosen Dec 31 2026: dark mode with a toggle, system preference as the default. P
   --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
   --font-sticker: "Space Mono", ui-monospace, monospace;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
 
   /* Fluid type (390 → 1440) */
   --text-poster: clamp(5.5rem, 0.5786rem + 20.190vw, 18.75rem);
@@ -637,6 +639,7 @@ Email button: hi@jhony.dev. Social icons in the footer line: X, LinkedIn (linked
 3. **Entry footer (cream):** tags as tertiary text links; "Back to {Pillar}" link; last edited repeated.
 4. **Closing (contact + footer), §4.7.**
 - **1440:** body column left aligned with generous right margin. **390:** full width within gutters; code blocks scroll horizontally without widening the page.
+- **Code (approved by Jonathan, Dec 31 2026):** inline code and code blocks use JetBrains Mono (`--font-code`), never Space Mono. Code blocks support turning ligatures on and off for reader comfort: a small ghost text toggle in the block's header bar ("Ligatures: on/off", Big Shoulders 800 uppercase, same hover/pressed feedback as other ghost controls, `aria-pressed`), switching `font-variant-ligatures` between `normal` and `none` (plus `font-feature-settings: "calt" 0` when off). Default on; the choice is site-wide (applies to every block on the page) and persists in `localStorage`. Code colors come from the palette tokens, not a generic IDE theme.
 
 ---
 
@@ -675,7 +678,7 @@ Email button: hi@jhony.dev. Social icons in the footer line: X, LinkedIn (linked
 - **`PRODUCT.md`:** update the positioning to "product-minded engineer working where product, design and engineering meet"; replace the employer note (About placeholders) with the real roles in §7.2; set the canonical LinkedIn to `linkedin.com/in/jmoj`; add the three pillars (Code, Experience, Product) as the garden's primary organization; record the personal section.
 - **`BRIEF.md`:** the May 2025 brief frames the site as a learning journal and lists Maggie Appleton, Gwern and Lee Robinson as the moodboard, with "dark mode from day one". That dark-mode requirement now matches this document: dark mode with a toggle and system default (§8). Update the visual direction to option 4 and the content architecture to hero + two equal doors + contact close, pillars-first garden. Its bans (purple gradients, generic cards, stock images) still apply.
 - **`docs/adr/0003-design-md-owns-visual-decisions.md`:** no change needed if sections 1–6 keep their headings.
-- **Code to retire with the redesign:** Inter/JetBrains Mono loading, dotted background texture, floating pill nav (replaced by the square floating tab in §4.1), old theme toggle (replaced by the §4.13 toggle), green/blue accents, picsum images on About.
+- **Code to retire with the redesign:** Inter loading, dotted background texture, floating pill nav (replaced by the square floating tab in §4.1), old theme toggle (replaced by the §4.13 toggle), green/blue accents, picsum images on About.
 
 ---
 
@@ -684,7 +687,7 @@ Email button: hi@jhony.dev. Social icons in the footer line: X, LinkedIn (linked
 - [ ] Hero shows the lettering asset or the `JONATHAN` / `ORTEGA` fallback in Big Shoulders; no dashed placeholder box; no graffiti-like font.
 - [ ] "JONATHAN" fits within the gutters at 390; the two name lines do not overlap.
 - [ ] No horizontal scroll at 390 (`document.documentElement.scrollWidth === 390`).
-- [ ] Fonts loaded: Big Shoulders Display, Source Serif 4, Space Mono (stickers only). No Inter, no JetBrains Mono.
+- [ ] Fonts loaded: Big Shoulders Display, Source Serif 4, Space Mono (stickers only), JetBrains Mono (code only, with ligature toggle). No Inter.
 - [ ] Colors match §2 exactly; no green/blue legacy accents; no gradients.
 - [ ] All corners square. Hard offset shadows only on stickers, the floating nav tab, and the hover of Contorno buttons and nav links.
 - [ ] Stage stickers: correct fill per stage (Seedling caramel, Budding pink `#F2A7C3`, Evergreen sage), slight rotation, ink border and hard ink shadow, readable ink text, not covering titles at 390. Glyph before the label: Tabler `seedling` / `plant` / `tree`, 16px, stroke 2, `currentColor`, `aria-hidden`. Straightens on row hover/focus; stays rotated under reduced motion. See `mockups/stickers-final/`.
