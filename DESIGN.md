@@ -2,7 +2,7 @@
 **Project ID:** Jhony0311/jhony.dev
 **Direction:** Option 4 · Mix (Cartel de otoño + neo-brutal stage stickers + Jonathan's hand-lettered wordmark)
 **Visual baseline:** `mockups/opcion-4-mix/index.html` (screenshots `mockups/opcion-4-1440.png`, `mockups/opcion-4-390.png`), with the fallback fix in §4.2.
-**Status:** Draft replacement for the incumbent DESIGN.md. Not committed.
+**Status:** Approved by Jonathan on Dec 31, 2026. Copy is provisional (site will be bilingual); page mockups for Home, About and Post detail will be added as the visual reference to follow.
 
 > Structure note: sections 1–6 keep the six headings the repo's structural check expects (visual theme, color palette, typography, component stylings, layout, implementation rules). Sections 7–10 add page specs, dark mode & accessibility, repo files to update, and the review checklist.
 
