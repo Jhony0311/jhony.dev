@@ -10,7 +10,7 @@
 
 ## 1. Visual Theme & Atmosphere
 
-jhony.dev is the poster of a product-minded engineer who works where product, design and engineering meet. The look is a warm autumn poster (deep navy fields, cream paper, chocolate text, caramel and olive accents, condensed display type set huge) with a hip hop / graffiti personality that comes from two places only: Jonathan's own hand-lettered wordmark, and small neo-brutal "stickers" for the garden stages. It should feel warm, confident and hand-made, never corporate and never like a developer terminal. Tone of voice: direct, first person, English.
+jhony.dev is the poster of a product-minded engineer who works where product, design and engineering meet. The look is a warm autumn poster (deep navy fields, cream paper, chocolate text, caramel and olive accents, condensed display type set huge) with a hip hop / graffiti personality that comes from two places only: Jonathan's own hand-lettered wordmark, and small neo-brutal "stickers" for the garden stages. It should feel warm, confident and hand-made, never corporate and never like a developer terminal. Tone of voice: direct, first person. The site is bilingual (English and Spanish); tone and phrasing notes per language will be added later.
 
 **Forbidden looks (do not produce, even as a fallback):**
 - Cream background + editorial serif headlines + terracotta accent (the generic AI look). Source Serif 4 is for reading text only; headlines are always Big Shoulders Display.
@@ -566,7 +566,7 @@ Font loading in `Layout.astro`:
 
 ## 7. Pages, Block by Block
 
-All copy is English. Use it verbatim unless Jonathan supplies new copy.
+Copy below is provisional and in English. The site will ship in English and Spanish; keep all strings ready for i18n and let layouts absorb longer Spanish text (no fixed widths tuned to English lengths). Use it as placeholder until Jonathan supplies final copy.
 
 ### 7.1 Home (`/`)
 
@@ -653,7 +653,7 @@ Email button: hi@jhony.dev. Social icons in the footer line: X, LinkedIn (linked
 - **Reduced motion:** `@media (prefers-reduced-motion: reduce)` disables transitions; stickers stay at their resting rotation and do not straighten; arrows do not move.
 - One `h1` per page; heading levels in order. Landmarks: `header`, `nav`, `main`, `footer`.
 - Lettering images have text alternatives with the name.
-- The page language is English (`lang="en"`).
+- Set the page language per locale (`lang="en"` or `lang="es"`), with `hreflang` alternates between the two versions.
 
 ### Don'ts
 - No cream + serif headline + terracotta look; no purple gradients; no Inter; no icon card grids; no mono headlines or terminal chrome.
