@@ -1,0 +1,540 @@
+---
+import { ArrowUpRightIcon } from '@phosphor-icons/react';
+import { PillLink } from '../ui/PillLink';
+import SiteHeader from '../layout/SiteHeader.astro';
+import SiteContent from '../layout/SiteContent.astro';
+import type { Locale } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<SiteHeader
+        eyebrow={t(locale, 'aboutEyebrow')}
+        titleLeading={t(locale, 'homeTitleLeading')}
+        titleMuted={t(locale, 'homeTitleMuted')}
+    >
+        <div
+            class="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-16"
+        >
+            <div>
+                <p
+                    class="mb-5 max-w-compact font-serif text-base leading-relaxed font-light text-text"
+                >
+                    {t(locale, 'aboutIntroPrimary')}
+                </p>
+
+                <p
+                    class="m-0 max-w-compact font-serif text-base leading-relaxed font-light text-text"
+                >
+                    {t(locale, 'aboutIntroSecondary')}
+                </p>
+
+                <PillLink
+                    href="https://www.linkedin.com/in/jmoj/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-8"
+                >
+                    {t(locale, 'linkedinProfile')}
+                    <ArrowUpRightIcon size={14} weight="bold" />
+                </PillLink>
+            </div>
+
+            <div>
+                <p
+                    class="mb-4 font-display text-xs font-medium uppercase tracking-wider text-label"
+                >
+                    {t(locale, 'workingWith')}
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                    <span
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
+                    >
+                        TypeScript
+                    </span>
+                    <span
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
+                    >
+                        React
+                    </span>
+                    <span
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
+                    >
+                        Node.js
+                    </span>
+                    <span
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
+                    >
+                        Distributed systems
+                    </span>
+                    <span
+                        class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper transition-colors duration-200 hover:bg-paper-hover hover:text-heading"
+                    >
+                        Developer tooling
+                    </span>
+                </div>
+            </div>
+        </div>
+    </SiteHeader>
+
+    <SiteContent>
+        <section class="relative overflow-hidden">
+            <div class="mx-auto w-full max-w-site px-5 pb-20 sm:px-[var(--spacing-gutter)]">
+                <div
+                    class="grid grid-cols-1 gap-12 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+                >
+                    <section>
+                        <p
+                            class="mb-4 font-display text-xs font-medium uppercase tracking-wider text-label"
+                        >
+                            {t(locale, 'experienceSnapshot')}
+                        </p>
+
+                        <ol class="timeline-list m-0 list-none space-y-11 p-0">
+                            <li class="timeline-item timeline-item-current">
+                                <p
+                                    class="timeline-year m-0 font-display text-xs uppercase tracking-[0.2em] text-label"
+                                >
+                                    2024 - Present
+                                </p>
+                                <span class="timeline-dot" aria-hidden="true"
+                                ></span>
+                                <div>
+                                    <p
+                                        class="m-0 font-display text-xs uppercase tracking-[0.2em] text-label"
+                                    >
+                                        Vectorly Labs
+                                    </p>
+                                    <h2
+                                        class="mt-2 mb-0 text-lg font-medium tracking-tight text-heading"
+                                    >
+                                        Senior Software Engineer
+                                    </h2>
+                                    <p
+                                        class="mt-2 mb-0 max-w-measure text-sm leading-relaxed text-text"
+                                    >
+                                        Leading product delivery across React
+                                        and backend platform services, with a
+                                        focus on reliability, maintainability,
+                                        and release confidence.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li class="timeline-item">
+                                <p
+                                    class="timeline-year m-0 font-display text-xs uppercase tracking-[0.2em] text-label"
+                                >
+                                    2021 - 2024
+                                </p>
+                                <span class="timeline-dot" aria-hidden="true"
+                                ></span>
+                                <div>
+                                    <p
+                                        class="m-0 font-display text-xs uppercase tracking-[0.2em] text-label"
+                                    >
+                                        Northline Commerce
+                                    </p>
+                                    <h2
+                                        class="mt-2 mb-0 text-lg font-medium tracking-tight text-heading"
+                                    >
+                                        Frontend Platform Engineer
+                                    </h2>
+                                    <p
+                                        class="mt-2 mb-0 max-w-measure text-sm leading-relaxed text-text"
+                                    >
+                                        Built reusable UI foundations and
+                                        developer tooling that improved
+                                        consistency and reduced delivery
+                                        friction across teams.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li class="timeline-item">
+                                <p
+                                    class="timeline-year m-0 font-display text-xs uppercase tracking-[0.2em] text-label"
+                                >
+                                    2018 - 2021
+                                </p>
+                                <span class="timeline-dot" aria-hidden="true"
+                                ></span>
+                                <div>
+                                    <p
+                                        class="m-0 font-display text-xs uppercase tracking-[0.2em] text-label"
+                                    >
+                                        Meridian Product Studio
+                                    </p>
+                                    <h2
+                                        class="mt-2 mb-0 text-lg font-medium tracking-tight text-heading"
+                                    >
+                                        Software Engineer
+                                    </h2>
+                                    <ul
+                                        class="mt-3 mb-0 list-none space-y-3 p-0"
+                                    >
+                                        <li>
+                                            <p
+                                                class="m-0 text-sm font-medium text-heading"
+                                            >
+                                                Full-stack Engineer
+                                            </p>
+                                            <p
+                                                class="mt-1 mb-0 text-xs leading-relaxed text-label"
+                                            >
+                                                API design, release automation,
+                                                and environment hardening.
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <p
+                                                class="m-0 text-sm font-medium text-heading"
+                                            >
+                                                Junior Software Engineer
+                                            </p>
+                                            <p
+                                                class="mt-1 mb-0 text-xs leading-relaxed text-label"
+                                            >
+                                                UI delivery, debugging, and
+                                                internal tooling support.
+                                            </p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section>
+                        <p
+                            class="mb-4 font-display text-xs font-medium uppercase tracking-wider text-label"
+                        >
+                            {t(locale, 'myStory')}
+                        </p>
+
+                        <p
+                            class="m-0 max-w-measure text-sm leading-relaxed text-text"
+                        >
+                            {t(locale, 'aboutStory')}
+                        </p>
+                    </section>
+                </div>
+
+                <section class="mt-16 border-t border-rule-paper pt-12">
+                    <p
+                        class="mb-6 font-display text-xs font-medium uppercase tracking-wider text-label"
+                    >
+                        {t(locale, 'factsAboutMe')}
+                    </p>
+
+                    <div
+                        class="facts-bento-grid grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[8rem]"
+                    >
+                        <article
+                            class="fact-bento-card fact-bento-a md:col-span-3 md:row-span-3"
+                        >
+                            <div class="fact-bento-media">
+                                <img
+                                    src="https://picsum.photos/seed/jhony-fact-01/900/640"
+                                    alt="Open notebook and keyboard on a work desk"
+                                    class="fact-bento-image"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="fact-bento-copy">
+                                <p class="fact-bento-index">01</p>
+                                <p class="fact-bento-text">
+                                    I write engineering notes while building, so
+                                    decisions stay traceable.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article
+                            class="fact-bento-card fact-bento-b md:col-span-3 md:row-span-2"
+                        >
+                            <div class="fact-bento-media">
+                                <img
+                                    src="https://picsum.photos/seed/jhony-fact-02/900/640"
+                                    alt="Code editor with structured component files"
+                                    class="fact-bento-image"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="fact-bento-copy">
+                                <p class="fact-bento-index">02</p>
+                                <p class="fact-bento-text">
+                                    Naming and structure matter to me as much as
+                                    raw throughput.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article
+                            class="fact-bento-card fact-bento-c md:col-span-2 md:row-span-2"
+                        >
+                            <div class="fact-bento-media">
+                                <img
+                                    src="https://picsum.photos/seed/jhony-fact-03/900/640"
+                                    alt="Two engineers collaborating at a desk"
+                                    class="fact-bento-image"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="fact-bento-copy">
+                                <p class="fact-bento-index">03</p>
+                                <p class="fact-bento-text">
+                                    Mentoring and pair debugging are regular
+                                    parts of my week.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article
+                            class="fact-bento-card fact-bento-d md:col-span-2 md:row-span-3"
+                        >
+                            <div class="fact-bento-media">
+                                <img
+                                    src="https://picsum.photos/seed/jhony-fact-04/900/640"
+                                    alt="Release checklist and deployment dashboard"
+                                    class="fact-bento-image"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="fact-bento-copy">
+                                <p class="fact-bento-index">04</p>
+                                <p class="fact-bento-text">
+                                    I prefer small, measurable releases over
+                                    risky big batch launches.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article
+                            class="fact-bento-card fact-bento-e md:col-span-2 md:row-span-2"
+                        >
+                            <div class="fact-bento-media">
+                                <img
+                                    src="https://picsum.photos/seed/jhony-fact-05/900/640"
+                                    alt="Collection of technical notes pinned on a wall"
+                                    class="fact-bento-image"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="fact-bento-copy">
+                                <p class="fact-bento-index">05</p>
+                                <p class="fact-bento-text">
+                                    Most ideas start as rough garden entries
+                                    before they become polished writeups.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </SiteContent>
+
+<style>
+    .timeline-list {
+        --timeline-year-width: 7.5rem;
+        --timeline-dot-col-width: 1.5rem;
+        --timeline-gap: 1rem;
+        --timeline-line-width: 3px;
+        position: relative;
+    }
+
+    .timeline-list::before {
+        content: '';
+        position: absolute;
+        top: 0.55rem;
+        bottom: 0.55rem;
+        left: calc(
+            var(--timeline-year-width) + (var(--timeline-dot-col-width) / 2) -
+                (var(--timeline-line-width) / 2)
+        );
+        width: var(--timeline-line-width);
+        background-color: color-mix(
+            in srgb,
+            var(--color-label) 70%,
+            var(--color-rule-paper)
+        );
+        opacity: 1;
+        border-radius: 9999px;
+    }
+
+    .timeline-item {
+        position: relative;
+        display: grid;
+        grid-template-columns:
+            var(--timeline-year-width) var(--timeline-dot-col-width)
+            minmax(0, 1fr);
+        column-gap: var(--timeline-gap);
+        align-items: start;
+    }
+
+    .timeline-year {
+        line-height: 1rem;
+        padding-top: 0.06rem;
+    }
+
+    .timeline-dot {
+        display: block;
+        position: relative;
+        z-index: 1;
+        justify-self: center;
+        margin-top: 0.06rem;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 9999px;
+        border: 2px solid var(--color-label);
+        background-color: var(--color-paper);
+        box-shadow: 0 0 0 2px var(--color-paper);
+    }
+
+    .timeline-item-current .timeline-dot {
+        background-color: var(--color-label);
+    }
+
+    .facts-bento-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .fact-bento-card {
+        display: grid;
+        grid-template-rows: 2fr 1fr;
+        height: 100%;
+        min-height: 19rem;
+        overflow: hidden;
+        border-radius: 1rem;
+        border: 1px solid var(--color-rule-paper);
+        background-color: var(--color-paper);
+        transition:
+            transform 0.25s ease,
+            border-color 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .fact-bento-card:hover {
+        transform: translateY(-2px);
+        border-color: color-mix(
+            in srgb,
+            var(--color-heading) 40%,
+            var(--color-rule-paper)
+        );
+        background-color: var(--color-paper);
+    }
+
+    .fact-bento-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-bottom: 1px solid var(--color-rule-paper);
+    }
+
+    .fact-bento-media {
+        min-height: 0;
+        overflow: hidden;
+        background: linear-gradient(
+            140deg,
+            var(--color-paper-hover),
+            var(--color-paper)
+        );
+    }
+
+    .fact-bento-copy {
+        padding: 0.9rem 1rem 1rem;
+    }
+
+    .fact-bento-index {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--color-label);
+    }
+
+    .fact-bento-text {
+        margin: 0.65rem 0 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--color-text);
+    }
+
+    @media (min-width: 768px) {
+        .facts-bento-grid {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            grid-auto-rows: 7.5rem;
+        }
+
+        .fact-bento-a {
+            grid-column: span 3;
+            grid-row: span 3;
+        }
+
+        .fact-bento-b {
+            grid-column: span 3;
+            grid-row: span 2;
+        }
+
+        .fact-bento-c {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .fact-bento-d {
+            grid-column: span 2;
+            grid-row: span 3;
+        }
+
+        .fact-bento-e {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .timeline-list {
+            --timeline-year-width: 100%;
+            --timeline-dot-col-width: 1rem;
+            --timeline-gap: 0.9rem;
+        }
+
+        .timeline-list::before {
+            top: 1.95rem;
+            left: calc(
+                (var(--timeline-dot-col-width) / 2) -
+                    (var(--timeline-line-width) / 2)
+            );
+        }
+
+        .timeline-item {
+            grid-template-columns: var(--timeline-dot-col-width) minmax(0, 1fr);
+            row-gap: 0.4rem;
+        }
+
+        .timeline-year {
+            grid-column: 2;
+            padding-top: 0;
+        }
+
+        .timeline-dot {
+            grid-row: 1 / span 2;
+            margin-top: 0.06rem;
+        }
+
+        .fact-bento-card {
+            min-height: 17rem;
+        }
+    }
+</style>

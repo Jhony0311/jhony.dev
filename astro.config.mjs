@@ -19,6 +19,14 @@ if (!SANITY_PROJECT_ID || !SANITY_DATASET) {
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://jhony.dev",
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [
     react({
       compiler: {

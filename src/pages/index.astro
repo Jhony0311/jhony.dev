@@ -1,37 +1,41 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { HomeGardenSection } from '../components/home/HomePage.tsx';
-import { expertise, focusNotes } from '../components/home/home-data';
+import { expertise } from '../components/home/home-data';
 import SiteHeader from '../components/layout/SiteHeader.astro';
 import SiteContent from '../components/layout/SiteContent.astro';
+import { parseLocale } from '../i18n/locales';
+import { t } from '../i18n/ui';
+
+const locale = parseLocale(Astro.currentLocale);
+const focusNotes = [
+    t(locale, 'focusNote1'),
+    t(locale, 'focusNote2'),
+    t(locale, 'focusNote3'),
+];
 ---
 
-<Layout
-    title="Jonathan Ortega · Software Engineer"
-    description="Software engineer writing notes, essays, and snippets in a living digital garden."
->
+<Layout title={t(locale, 'homeTitle')} description={t(locale, 'homeDescription')}>
     <SiteHeader
-        eyebrow="Software engineer"
-        titleLeading="Jonathan"
-        titleMuted="Ortega"
+        eyebrow={t(locale, 'homeEyebrow')}
+        titleLeading={t(locale, 'homeTitleLeading')}
+        titleMuted={t(locale, 'homeTitleMuted')}
     >
         <div
-            class="grid grid-cols-1 gap-12 border-t border-line pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16"
+            class="grid grid-cols-1 gap-12 border-t border-rule-paper pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16"
         >
             <div>
                 <p
-                    class="mb-5 max-w-compact font-sans text-base leading-relaxed font-light text-ink-muted"
+                    class="mb-5 max-w-compact font-serif text-base leading-relaxed font-normal text-text"
                 >
-                    Building systems that hold shape over time. Focused on
-                    TypeScript, React, and distributed infrastructure, with a
-                    preference for durable design over clever shortcuts.
+                    {t(locale, 'homeIntro')}
                 </p>
 
                 <ul class="m-0 flex list-none flex-col gap-2 p-0">
                     {
                         focusNotes.map((note) => (
-                            <li class="flex items-start gap-2 font-sans text-sm leading-relaxed font-light text-ink-muted">
-                                <span class="mt-[0.55rem] inline-block h-1 w-1 shrink-0 rounded-full bg-accent-green" />
+                            <li class="flex items-start gap-2 font-serif text-sm leading-relaxed font-normal text-text">
+                                <span class="mt-[0.55rem] inline-block h-1 w-1 shrink-0 rounded-full bg-label" />
                                 {note}
                             </li>
                         ))
@@ -41,15 +45,15 @@ import SiteContent from '../components/layout/SiteContent.astro';
 
             <div>
                 <p
-                    class="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-faint"
+                    class="mb-4 font-display text-xs font-medium uppercase tracking-wider text-label"
                 >
-                    Working with
+                    {t(locale, 'workingWith')}
                 </p>
 
                 <div class="flex flex-wrap gap-2">
                     {
                         expertise.map((skill) => (
-                            <span class="rounded-md bg-canvas-inset px-3 py-1.5 font-mono text-sm font-normal text-ink-muted ring-1 ring-line transition-colors duration-200 hover:bg-accent-blue-soft hover:text-accent-blue">
+                            <span class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper">
                                 {skill}
                             </span>
                         ))
@@ -60,6 +64,6 @@ import SiteContent from '../components/layout/SiteContent.astro';
     </SiteHeader>
 
     <SiteContent>
-        <HomeGardenSection client:load />
+        <HomeGardenSection client:load locale={locale} />
     </SiteContent>
 </Layout>

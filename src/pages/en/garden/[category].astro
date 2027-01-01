@@ -1,0 +1,75 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { GardenPage } from '../../../components/garden/GardenPage';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteContent from '../../../components/layout/SiteContent.astro';
+import { parseLocale } from '../../../i18n/locales';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+    const categories = ['essay', 'note', 'snippet'];
+    return categories.map((category) => ({
+        params: { category },
+    }));
+}
+
+const locale = parseLocale(Astro.currentLocale);
+const categoryParam = Astro.params.category ?? '';
+const initialSelectedType =
+    categoryParam === 'essay'
+        ? 'Essay'
+        : categoryParam === 'note'
+          ? 'Note'
+          : categoryParam === 'snippet'
+            ? 'Snippet'
+            : 'All';
+const typeLabel =
+    initialSelectedType === 'Essay'
+        ? t(locale, 'typeEssay')
+        : initialSelectedType === 'Note'
+          ? t(locale, 'typeNote')
+          : initialSelectedType === 'Snippet'
+            ? t(locale, 'typeSnippet')
+            : t(locale, 'filterAll');
+const search = Astro.url.searchParams;
+const stageParam = search.get('stage');
+const initialSelectedStage =
+    stageParam === 'Seedling' ||
+    stageParam === 'Budding' ||
+    stageParam === 'Evergreen'
+        ? stageParam
+        : 'All';
+const initialSelectedTags = (search.get('tags') ?? '')
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+const initialPage = Math.max(1, Number(search.get('page') ?? 1) || 1);
+---
+
+<Layout
+    title={t(locale, 'gardenCategoryTitle', { type: typeLabel })}
+    description={t(locale, 'gardenDescription')}
+>
+    <SiteHeader
+        eyebrow={t(locale, 'gardenEyebrow')}
+        titleLeading={t(locale, 'gardenTitleLeading')}
+        titleMuted={t(locale, 'gardenTitleMuted')}
+    >
+        <p
+            class="m-0 max-w-copy font-serif text-base font-normal leading-relaxed text-text"
+        >
+            {t(locale, 'gardenIntro')}
+        </p>
+    </SiteHeader>
+
+    <SiteContent>
+        <GardenPage
+            client:load
+            locale={locale}
+            initialSelectedType={initialSelectedType}
+            initialSelectedStage={initialSelectedStage}
+            initialSelectedTags={initialSelectedTags}
+            initialPage={initialPage}
+        />
+    </SiteContent>
+</Layout>

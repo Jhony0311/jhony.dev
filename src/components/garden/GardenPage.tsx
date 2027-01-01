@@ -9,8 +9,11 @@ import {
   XIcon,
 } from "@phosphor-icons/react";
 import { Button, Dialog, DialogTrigger, Popover } from "react-aria-components";
-import { GardenCard } from "./GardenCard";
-import { gardenEntries, type GardenStage, type GardenType } from "../home/home-data";
+import { GardenCard, stageLabel } from "./GardenCard";
+import { type GardenStage, type GardenType } from "../home/home-data";
+import { gardenEntriesFor } from "../../i18n/garden-availability";
+import { localizePath, type Locale } from "../../i18n/locales";
+import { t } from "../../i18n/ui";
 
 const ITEMS_PER_PAGE = 6;
 const ALL_FILTER = "All";
@@ -28,6 +31,7 @@ type GardenFilterState = {
 };
 
 type GardenPageProps = {
+  locale: Locale;
   initialSelectedType?: FilterOption;
   initialSelectedStage?: FilterOption;
   initialSelectedTags?: readonly string[];
@@ -35,7 +39,6 @@ type GardenPageProps = {
 };
 
 const STAGE_OPTIONS: readonly GardenStage[] = ["Seedling", "Budding", "Evergreen"];
-const ALL_TAGS = Array.from(new Set(gardenEntries.flatMap((entry) => entry.tags))).sort();
 const CATEGORY_SEGMENT_BY_TYPE: Record<GardenType, string> = {
   Essay: "essay",
   Note: "note",
@@ -85,7 +88,11 @@ function parseTypeFromPathname(pathname: string): FilterOption {
   return TYPE_BY_CATEGORY_SEGMENT[categorySegment] ?? ALL_FILTER;
 }
 
-function parseStateFromLocation(pathname: string, search: string): GardenFilterState {
+function parseStateFromLocation(
+  pathname: string,
+  search: string,
+  allowedTags: readonly string[],
+): GardenFilterState {
   const params = new URLSearchParams(search);
 
   const selectedType = parseTypeFromPathname(pathname);
@@ -95,7 +102,7 @@ function parseStateFromLocation(pathname: string, search: string): GardenFilterS
   const selectedTags = (params.get(TAGS_PARAM) ?? "")
     .split(",")
     .map((tag) => tag.trim())
-    .filter((tag) => tag.length > 0 && ALL_TAGS.includes(tag));
+    .filter((tag) => tag.length > 0 && allowedTags.includes(tag));
 
   return {
     selectedType,
@@ -109,10 +116,10 @@ function GardenSkeleton() {
   return (
     <div className="flex flex-col gap-4">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="rounded-lg border border-line p-6">
-          <div className="mb-4 h-5 w-[60%] animate-shimmer rounded bg-canvas-inset" />
-          <div className="mb-3 h-3.5 w-full animate-shimmer rounded bg-canvas-inset" />
-          <div className="h-3 w-[85%] animate-shimmer rounded bg-canvas-inset" />
+        <div key={i} className="rounded-lg border border-rule-paper p-6">
+          <div className="mb-4 h-5 w-[60%] animate-shimmer rounded bg-paper-hover" />
+          <div className="mb-3 h-3.5 w-full animate-shimmer rounded bg-paper-hover" />
+          <div className="h-3 w-[85%] animate-shimmer rounded bg-paper-hover" />
         </div>
       ))}
     </div>
@@ -134,7 +141,7 @@ function FilterGroup({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="m-0 font-mono text-xs font-medium uppercase tracking-wider text-ink-faint">
+      <p className="m-0 font-display text-xs font-medium uppercase tracking-wider text-label">
         {label}
       </p>
 
@@ -148,10 +155,10 @@ function FilterGroup({
               type="button"
               onClick={() => onSelect(option)}
               className={[
-                "rounded-full px-3 py-1.5 font-mono text-xs transition-all duration-200 active:-translate-y-px",
+                "rounded-full px-3 py-1.5 font-display text-xs transition-all duration-200 active:-translate-y-px",
                 isActive
-                  ? "bg-accent-blue text-canvas ring-1 ring-accent-blue/20"
-                  : "bg-canvas-inset text-ink-muted ring-1 ring-line hover:bg-accent-blue-soft hover:text-accent-blue",
+                  ? "bg-heading text-paper ring-1 ring-heading/20"
+                  : "bg-paper-hover text-text ring-1 ring-rule-paper hover:bg-paper-hover hover:text-heading",
               ].join(" ")}
             >
               {renderOption ? renderOption(option) : option}
@@ -164,11 +171,13 @@ function FilterGroup({
 }
 
 function TagFilterGroup({
+  locale,
   allTags,
   selectedTags,
   onToggleTag,
   onClearTags,
 }: {
+  locale: Locale;
   allTags: readonly string[];
   selectedTags: readonly string[];
   onToggleTag: (tag: string) => void;
@@ -179,29 +188,29 @@ function TagFilterGroup({
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="m-0 font-mono text-xs font-medium uppercase tracking-wider text-ink-faint">
-        Tags
+      <p className="m-0 font-display text-xs font-medium uppercase tracking-wider text-label">
+        {t(locale, "filterTags")}
       </p>
 
       <div className="flex min-h-9 items-center gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           {selectedTags.length === 0 ? (
-            <span className="rounded-full bg-canvas-inset px-2 py-1 font-mono text-xs text-ink-muted ring-1 ring-line">
-              All
+            <span className="rounded-full bg-paper-hover px-2 py-1 font-display text-xs text-text ring-1 ring-rule-paper">
+              {t(locale, "filterAll")}
             </span>
           ) : (
             <>
               {visibleTags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-full bg-accent-blue-soft px-2 py-1 font-mono text-xs text-accent-blue ring-1 ring-accent-blue/30"
+                  className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-2 py-1 font-display text-xs text-heading ring-1 ring-rule-paper"
                 >
                   {tag}
                 </span>
               ))}
 
               {hiddenTagsCount > 0 && (
-                <span className="inline-flex items-center rounded-full bg-canvas-inset px-2 py-1 font-mono text-xs text-ink-muted ring-1 ring-line">
+                <span className="inline-flex items-center rounded-full bg-paper-hover px-2 py-1 font-display text-xs text-text ring-1 ring-rule-paper">
                   +{hiddenTagsCount}
                 </span>
               )}
@@ -211,8 +220,8 @@ function TagFilterGroup({
 
         <DialogTrigger>
           <Button
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-canvas-inset text-ink-muted ring-1 ring-line transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue active:-translate-y-px"
-            aria-label="Adjust tag filters"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper-hover text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading active:-translate-y-px"
+            aria-label={t(locale, "adjustTagFilters")}
           >
             <SlidersHorizontalIcon size={14} weight="bold" />
           </Button>
@@ -220,22 +229,22 @@ function TagFilterGroup({
           <Popover
             placement="bottom end"
             offset={8}
-            className="w-88 rounded-xl border border-line bg-canvas p-3 shadow-popover"
+            className="w-88 rounded-xl border border-rule-paper bg-paper p-3 shadow-tab"
           >
             <Dialog className="h-88 outline-none">
-              <div className="mb-3 flex items-center justify-between border-b border-line pb-2">
-                <p className="m-0 font-mono text-xs font-medium uppercase tracking-wider text-ink-faint">
-                  Filter tags
+              <div className="mb-3 flex items-center justify-between border-b border-rule-paper pb-2">
+                <p className="m-0 font-display text-xs font-medium uppercase tracking-wider text-label">
+                  {t(locale, "filterTagsTitle")}
                 </p>
 
                 {selectedTags.length > 0 && (
                   <button
                     type="button"
                     onClick={onClearTags}
-                    className="inline-flex items-center gap-1 rounded-full bg-canvas-inset px-2 py-1 font-mono text-xs text-ink-muted ring-1 ring-line transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue active:-translate-y-px"
+                    className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-2 py-1 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading active:-translate-y-px"
                   >
                     <XIcon size={10} weight="bold" />
-                    Clear
+                    {t(locale, "clearTags")}
                   </button>
                 )}
               </div>
@@ -250,10 +259,10 @@ function TagFilterGroup({
                       type="button"
                       onClick={() => onToggleTag(tag)}
                       className={[
-                        "inline-flex items-center rounded-full px-2.5 py-1 font-mono text-xs ring-1 transition-all duration-200 active:-translate-y-px",
+                        "inline-flex items-center rounded-full px-2.5 py-1 font-display text-xs ring-1 transition-all duration-200 active:-translate-y-px",
                         isSelected
-                          ? "bg-accent-blue-soft text-accent-blue ring-accent-blue/25"
-                          : "bg-canvas-inset text-ink-muted ring-line hover:bg-accent-blue-soft hover:text-accent-blue",
+                          ? "bg-paper-hover text-heading ring-rule-paper"
+                          : "bg-paper-hover text-text ring-rule-paper hover:bg-paper-hover hover:text-heading",
                       ].join(" ")}
                     >
                       {tag}
@@ -269,7 +278,19 @@ function TagFilterGroup({
   );
 }
 
+function optionLabel(locale: Locale, option: string): string {
+  if (option === ALL_FILTER) return t(locale, "filterAll");
+  if (option === "Essay") return t(locale, "typeEssay");
+  if (option === "Note") return t(locale, "typeNote");
+  if (option === "Snippet") return t(locale, "typeSnippet");
+  if (option === "Seedling" || option === "Budding" || option === "Evergreen") {
+    return stageLabel(locale, option);
+  }
+  return option;
+}
+
 export function GardenPage({
+  locale,
   initialSelectedType = ALL_FILTER,
   initialSelectedStage = ALL_FILTER,
   initialSelectedTags = [],
@@ -286,7 +307,11 @@ export function GardenPage({
     return () => clearTimeout(timeout);
   }, []);
 
-  const allTags = useMemo(() => ALL_TAGS, []);
+  const localeEntries = useMemo(() => gardenEntriesFor(locale), [locale]);
+  const allTags = useMemo(
+    () => Array.from(new Set(localeEntries.flatMap((entry) => entry.tags))).sort(),
+    [localeEntries],
+  );
 
   function selectType(value: string) {
     if (isGardenType(value) || value === ALL_FILTER) {
@@ -314,7 +339,7 @@ export function GardenPage({
   }
 
   const filteredEntries = useMemo(() => {
-    return gardenEntries.filter((entry) => {
+    return localeEntries.filter((entry) => {
       const typePass = selectedType === ALL_FILTER || entry.type === selectedType;
       const stagePass = selectedStage === ALL_FILTER || entry.stage === selectedStage;
       const tagPass =
@@ -322,7 +347,7 @@ export function GardenPage({
 
       return typePass && stagePass && tagPass;
     });
-  }, [selectedType, selectedStage, selectedTags]);
+  }, [localeEntries, selectedType, selectedStage, selectedTags]);
 
   const pageCount = Math.max(1, Math.ceil(filteredEntries.length / ITEMS_PER_PAGE));
   const clampedPage = Math.min(page, pageCount);
@@ -354,17 +379,22 @@ export function GardenPage({
       params.set(PAGE_PARAM, String(clampedPage));
     }
 
-    const categoryPath = isGardenType(selectedType)
-      ? `/garden/${CATEGORY_SEGMENT_BY_TYPE[selectedType]}`
-      : "/garden";
+    const categoryPath = localizePath(
+      locale,
+      isGardenType(selectedType) ? `/garden/${CATEGORY_SEGMENT_BY_TYPE[selectedType]}` : "/garden",
+    );
     const nextSearch = params.toString();
     const nextUrl = `${categoryPath}${nextSearch ? `?${nextSearch}` : ""}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [selectedType, selectedStage, selectedTags, clampedPage]);
+  }, [locale, selectedType, selectedStage, selectedTags, clampedPage]);
 
   useEffect(() => {
     const onPopState = () => {
-      const state = parseStateFromLocation(window.location.pathname, window.location.search);
+      const state = parseStateFromLocation(
+        window.location.pathname,
+        window.location.search,
+        allTags,
+      );
       setSelectedType(state.selectedType);
       setSelectedStage(state.selectedStage);
       setSelectedTags(state.selectedTags);
@@ -373,26 +403,27 @@ export function GardenPage({
 
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+  }, [allTags]);
 
   return (
-    <div className="mx-auto w-full max-w-site px-8 py-14">
-      <div className="mb-8 grid grid-cols-1 gap-6 border-b border-line pb-8 md:grid-cols-3">
+    <div className="mx-auto w-full max-w-site px-[var(--spacing-gutter)] py-14">
+      <div className="mb-8 grid grid-cols-1 gap-6 border-b border-rule-paper pb-8 md:grid-cols-3">
         <FilterGroup
-          label="Category"
+          label={t(locale, "filterCategory")}
           options={[ALL_FILTER, "Essay", "Note", "Snippet"]}
           selected={selectedType}
           onSelect={selectType}
+          renderOption={(option) => optionLabel(locale, option)}
         />
 
         <FilterGroup
-          label="Maturity"
+          label={t(locale, "filterMaturity")}
           options={[ALL_FILTER, "Seedling", "Budding", "Evergreen"]}
           selected={selectedStage}
           onSelect={selectStage}
           renderOption={(option) => {
             if (option === ALL_FILTER) {
-              return option;
+              return optionLabel(locale, option);
             }
 
             const stage = option as GardenStage;
@@ -400,7 +431,7 @@ export function GardenPage({
 
             return (
               <span className="inline-flex items-center gap-1.5">
-                <span>{option}</span>
+                <span>{optionLabel(locale, option)}</span>
                 <StageIcon size={12} weight="fill" className={className} />
               </span>
             );
@@ -408,6 +439,7 @@ export function GardenPage({
         />
 
         <TagFilterGroup
+          locale={locale}
           allTags={allTags}
           selectedTags={selectedTags}
           onToggleTag={toggleTag}
@@ -419,8 +451,10 @@ export function GardenPage({
       </div>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="m-0 font-mono text-xs text-ink-faint">
-          {filteredEntries.length} {filteredEntries.length === 1 ? "entry" : "entries"}
+        <p className="m-0 font-display text-xs text-label">
+          {filteredEntries.length === 1
+            ? t(locale, "entryCount", { count: filteredEntries.length })
+            : t(locale, "entriesCount", { count: filteredEntries.length })}
         </p>
 
         {(selectedType !== ALL_FILTER ||
@@ -434,9 +468,9 @@ export function GardenPage({
               setSelectedTags([]);
               setPage(1);
             }}
-            className="rounded-full bg-canvas-inset px-3 py-1.5 font-mono text-xs text-ink-muted ring-1 ring-line transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue active:-translate-y-px"
+            className="rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading active:-translate-y-px"
           >
-            Reset filters
+            {t(locale, "resetFilters")}
           </button>
         )}
       </div>
@@ -444,32 +478,34 @@ export function GardenPage({
       {loading ? (
         <GardenSkeleton />
       ) : paginatedEntries.length === 0 ? (
-        <div className="rounded-lg border border-line bg-canvas p-10 text-center">
-          <p className="m-0 mb-2 font-mono text-sm font-medium text-ink">
-            No entries match these filters
+        <div className="rounded-lg border border-rule-paper bg-paper p-10 text-center">
+          <p className="m-0 mb-2 font-display text-sm font-medium text-heading">
+            {localeEntries.length === 0 ? t(locale, "gardenEmpty") : t(locale, "noEntries")}
           </p>
-          <p className="m-0 font-sans text-sm font-light leading-relaxed text-ink-muted">
-            Try a different category, maturity stage, or tag.
-          </p>
+          {localeEntries.length === 0 ? null : (
+            <p className="m-0 font-serif text-sm font-light leading-relaxed text-text">
+              {t(locale, "noEntriesHint")}
+            </p>
+          )}
         </div>
       ) : (
         <div className="flex flex-col gap-4">
           {paginatedEntries.map((entry) => (
-            <GardenCard key={entry.href} entry={entry} />
+            <GardenCard key={entry.href} entry={entry} locale={locale} />
           ))}
         </div>
       )}
 
       {pageCount > 1 && !loading && paginatedEntries.length > 0 && (
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-line pt-6">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-rule-paper pt-6">
           <button
             type="button"
             onClick={() => setPage(Math.max(1, clampedPage - 1))}
             disabled={clampedPage === 1}
-            className="inline-flex items-center gap-1 rounded-full bg-canvas-inset px-3 py-1.5 font-mono text-xs text-ink-muted ring-1 ring-line transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ArrowLeftIcon size={12} weight="bold" />
-            Prev
+            {t(locale, "paginationPrev")}
           </button>
 
           {pageNumbers.map((pageNumber) => (
@@ -478,10 +514,10 @@ export function GardenPage({
               type="button"
               onClick={() => setPage(pageNumber)}
               className={[
-                "h-8 min-w-8 rounded-full px-2 font-mono text-xs ring-1 transition-all duration-200 active:-translate-y-px",
+                "h-8 min-w-8 rounded-full px-2 font-display text-xs ring-1 transition-all duration-200 active:-translate-y-px",
                 pageNumber === clampedPage
-                  ? "bg-accent-blue text-canvas ring-accent-blue/20"
-                  : "bg-canvas-inset text-ink-muted ring-line hover:bg-accent-blue-soft hover:text-accent-blue",
+                  ? "bg-heading text-paper ring-heading/20"
+                  : "bg-paper-hover text-text ring-rule-paper hover:bg-paper-hover hover:text-heading",
               ].join(" ")}
             >
               {pageNumber}
@@ -492,9 +528,9 @@ export function GardenPage({
             type="button"
             onClick={() => setPage(Math.min(pageCount, clampedPage + 1))}
             disabled={clampedPage === pageCount}
-            className="inline-flex items-center gap-1 rounded-full bg-canvas-inset px-3 py-1.5 font-mono text-xs text-ink-muted ring-1 ring-line transition-all duration-200 hover:bg-accent-blue-soft hover:text-accent-blue disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs text-text ring-1 ring-rule-paper transition-all duration-200 hover:bg-paper-hover hover:text-heading disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Next
+            {t(locale, "paginationNext")}
             <ArrowRightIcon size={12} weight="bold" />
           </button>
         </div>

@@ -1,0 +1,69 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { HomeGardenSection } from '../../components/home/HomePage.tsx';
+import { expertise } from '../../components/home/home-data';
+import SiteHeader from '../../components/layout/SiteHeader.astro';
+import SiteContent from '../../components/layout/SiteContent.astro';
+import { parseLocale } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+
+const locale = parseLocale(Astro.currentLocale);
+const focusNotes = [
+    t(locale, 'focusNote1'),
+    t(locale, 'focusNote2'),
+    t(locale, 'focusNote3'),
+];
+---
+
+<Layout title={t(locale, 'homeTitle')} description={t(locale, 'homeDescription')}>
+    <SiteHeader
+        eyebrow={t(locale, 'homeEyebrow')}
+        titleLeading={t(locale, 'homeTitleLeading')}
+        titleMuted={t(locale, 'homeTitleMuted')}
+    >
+        <div
+            class="grid grid-cols-1 gap-12 border-t border-rule-paper pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16"
+        >
+            <div>
+                <p
+                    class="mb-5 max-w-compact font-serif text-base leading-relaxed font-normal text-text"
+                >
+                    {t(locale, 'homeIntro')}
+                </p>
+
+                <ul class="m-0 flex list-none flex-col gap-2 p-0">
+                    {
+                        focusNotes.map((note) => (
+                            <li class="flex items-start gap-2 font-serif text-sm leading-relaxed font-normal text-text">
+                                <span class="mt-[0.55rem] inline-block h-1 w-1 shrink-0 rounded-full bg-label" />
+                                {note}
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+
+            <div>
+                <p
+                    class="mb-4 font-display text-xs font-medium uppercase tracking-wider text-label"
+                >
+                    {t(locale, 'workingWith')}
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                    {
+                        expertise.map((skill) => (
+                            <span class="rounded-md bg-paper-hover px-3 py-1.5 font-display text-sm font-normal text-text ring-1 ring-rule-paper">
+                                {skill}
+                            </span>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+    </SiteHeader>
+
+    <SiteContent>
+        <HomeGardenSection client:load locale={locale} />
+    </SiteContent>
+</Layout>

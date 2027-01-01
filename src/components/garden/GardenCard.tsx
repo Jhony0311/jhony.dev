@@ -1,18 +1,26 @@
 import { ArrowUpRightIcon, LeafIcon, PlantIcon, TreeIcon } from "@phosphor-icons/react";
 import type { GardenEntry, GardenStage, GardenType } from "../home/home-data";
-import { GardenCardDecoration } from "../home/GardenCardDecoration";
+import { gardenEntryIsUntranslatedFallback } from "../../i18n/garden-availability";
+import { localizePath, type Locale } from "../../i18n/locales";
+import { t } from "../../i18n/ui";
 
-export const STAGE_META: Record<GardenStage, { label: string; className: string }> = {
-  Seedling: { label: "Seedling", className: "text-stage-seedling" },
-  Budding: { label: "Budding", className: "text-stage-budding" },
-  Evergreen: { label: "Evergreen", className: "text-stage-evergreen" },
+export const STAGE_META: Record<GardenStage, { className: string }> = {
+  Seedling: { className: "text-stage-seedling" },
+  Budding: { className: "text-stage-budding" },
+  Evergreen: { className: "text-stage-evergreen" },
 };
 
-const TYPE_META: Record<GardenType, { label: string }> = {
-  Essay: { label: "Essay" },
-  Note: { label: "Note" },
-  Snippet: { label: "Snippet" },
-};
+function typeLabel(locale: Locale, type: GardenType): string {
+  if (type === "Essay") return t(locale, "typeEssay");
+  if (type === "Note") return t(locale, "typeNote");
+  return t(locale, "typeSnippet");
+}
+
+export function stageLabel(locale: Locale, stage: GardenStage): string {
+  if (stage === "Seedling") return t(locale, "stageSeedling");
+  if (stage === "Budding") return t(locale, "stageBudding");
+  return t(locale, "stageEvergreen");
+}
 
 function StageIcon({ stage }: { stage: GardenStage }) {
   const className = STAGE_META[stage].className;
@@ -28,45 +36,57 @@ function StageIcon({ stage }: { stage: GardenStage }) {
   return <TreeIcon size={12} weight="fill" className={className} />;
 }
 
-export function GardenCard({ entry }: { entry: GardenEntry }) {
+export function GardenCard({ entry, locale }: { entry: GardenEntry; locale: Locale }) {
   const stageMeta = STAGE_META[entry.stage];
 
   return (
     <a
-      href={entry.href}
-      className="group relative block overflow-hidden rounded-lg border border-line p-6 text-inherit no-underline shadow-card transition-all duration-200 hover:border-line/60"
+      href={localizePath(locale, entry.href)}
+      className="group relative block overflow-hidden rounded-lg border border-rule-paper p-6 text-inherit no-underline transition-all duration-200 hover:border-rule-paper/60"
     >
-      <GardenCardDecoration stage={entry.stage} />
-
       <div className="relative z-10 flex flex-col gap-6">
-        <div className="flex flex-col md:items-start md:gap-6 md:flex-row">
+        <div className="flex flex-col md:flex-row md:items-start md:gap-6">
           <div className="min-w-0 flex-1">
-            <h3 className="m-0 mb-3 font-mono text-lg font-semibold leading-snug text-ink transition-colors duration-200 group-hover:text-accent-blue">
+            <h3 className="m-0 mb-3 font-display text-lg font-semibold leading-snug text-heading transition-colors duration-200 group-hover:text-heading">
               {entry.title}
             </h3>
 
-            <p className="mb-4 max-w-narrative font-sans text-sm font-light leading-relaxed text-ink-muted">
+            <p className="mb-4 max-w-narrative font-serif text-sm font-normal leading-relaxed text-text">
               {entry.summary}
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-col gap-2 text-right">
-            <div className="flex items-center justify-end gap-2">
-              <span className="font-mono text-xs font-medium uppercase tracking-wider text-ink-faint">
-                {TYPE_META[entry.type].label}
+          <div className="flex min-w-0 flex-col gap-2 md:items-end md:text-right">
+            <div className="flex items-center gap-2 md:justify-end">
+              <span className="font-display text-xs font-medium uppercase tracking-wider text-label">
+                {typeLabel(locale, entry.type)}
               </span>
+              {gardenEntryIsUntranslatedFallback(entry, locale) ? (
+                <>
+                  <span className="font-display text-xs text-label/60" aria-hidden="true">
+                    ·
+                  </span>
+                  <span
+                    className="font-display text-xs font-extrabold uppercase tracking-wider text-label"
+                    title={t(locale, "untranslatedMarker")}
+                    aria-label={t(locale, "untranslatedMarker")}
+                  >
+                    EN
+                  </span>
+                </>
+              ) : null}
             </div>
 
-            <div className="flex items-center justify-end gap-2">
+            <div className="flex items-center gap-2 md:justify-end">
               <span
-                className={`inline-flex items-center gap-1 font-mono text-xs font-medium ${stageMeta.className}`}
+                className={`inline-flex items-center gap-1 font-display text-xs font-medium ${stageMeta.className}`}
               >
-                {stageMeta.label}
+                {stageLabel(locale, entry.stage)}
                 <StageIcon stage={entry.stage} />
               </span>
             </div>
 
-            <span className="font-mono text-xs text-ink-faint">{entry.lastEdited}</span>
+            <span className="font-display text-xs text-label">{entry.lastEdited}</span>
           </div>
         </div>
 
@@ -76,14 +96,14 @@ export function GardenCard({ entry }: { entry: GardenEntry }) {
               {entry.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-sm bg-canvas-inset px-2 py-1 font-mono text-xs font-normal tracking-wide text-ink-faint ring-1 ring-line"
+                  className="rounded-sm bg-paper-hover px-2 py-1 font-display text-xs font-normal tracking-wide text-label ring-1 ring-rule-paper"
                 >
                   #{tag}
                 </span>
               ))}
             </div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-green-soft px-3 py-1.5 font-mono text-xs font-medium text-accent-green ring-1 ring-accent-green/30 transition-all duration-200 group-hover:bg-accent-green group-hover:text-canvas">
-              Read
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-paper-hover px-3 py-1.5 font-display text-xs font-medium text-label ring-1 ring-rule-paper">
+              {t(locale, "readEntry")}
               <ArrowUpRightIcon size={12} weight="bold" />
             </div>
           </div>

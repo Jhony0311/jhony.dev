@@ -6,34 +6,42 @@ import {
     LinkedinLogoIcon,
     TwitterLogoIcon,
 } from '@phosphor-icons/react';
-import { navigation } from '../home/home-data';
 import { IconAction } from '../ui/IconAction';
+import { localizePath, parseLocale } from '../../i18n/locales';
+import { navigationFor, t } from '../../i18n/ui';
 
+const locale = parseLocale(Astro.currentLocale);
 const year = new Date().getFullYear();
+const navigation = navigationFor(locale).map((item) => ({
+    label: item.label,
+    href: item.href.startsWith('/#')
+        ? `${localizePath(locale, '/')}#contact`
+        : localizePath(locale, item.href),
+}));
 ---
 
-<footer id="contact" class="bg-canvas">
-    <div class="mx-auto w-full max-w-site px-8 pt-14 pb-8">
+<footer id="contact" class="bg-paper">
+    <div class="mx-auto w-full max-w-site px-[var(--spacing-gutter)] pt-14 pb-8">
         <div
-            class="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-8"
+            class="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:gap-8"
         >
             <div>
                 <p
-                    class="mb-2 font-mono text-xs font-medium uppercase tracking-widest text-accent-blue"
+                    class="mb-2 font-display text-xs font-medium uppercase tracking-widest text-label"
                 >
-                    Get in touch
+                    {t(locale, 'contactEyebrow')}
                 </p>
 
                 <h2
-                    class="mb-7 font-mono text-display-fluid font-bold tracking-[-0.03em] text-ink"
+                    class="mb-7 font-display text-display-fluid font-bold tracking-[-0.03em] text-heading"
                 >
-                    Let&apos;s talk
+                    {t(locale, 'contactTitle')}
                 </h2>
 
                 <div class="flex flex-wrap gap-3">
                     <IconAction
                         href="mailto:hi@jhony.dev"
-                        ariaLabel="Email Jonathan"
+                        ariaLabel={t(locale, 'emailJonathan')}
                         title="Email"
                         className="h-10 w-10"
                     >
@@ -41,10 +49,10 @@ const year = new Date().getFullYear();
                     </IconAction>
 
                     <IconAction
-                        href="https://www.linkedin.com/in/jonathanortega"
+                        href="https://www.linkedin.com/in/jmoj/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        ariaLabel="Jonathan on LinkedIn"
+                        ariaLabel={t(locale, 'linkedinJonathan')}
                         title="LinkedIn"
                         className="h-10 w-10"
                     >
@@ -55,7 +63,7 @@ const year = new Date().getFullYear();
                         href="https://github.com/Jhony0311"
                         target="_blank"
                         rel="noopener noreferrer"
-                        ariaLabel="Jonathan on GitHub"
+                        ariaLabel={t(locale, 'githubJonathan')}
                         title="GitHub"
                         className="h-10 w-10"
                     >
@@ -66,7 +74,7 @@ const year = new Date().getFullYear();
                         href="https://twitter.com/jhony0311"
                         target="_blank"
                         rel="noopener noreferrer"
-                        ariaLabel="Jonathan on X"
+                        ariaLabel={t(locale, 'xJonathan')}
                         title="X"
                         className="h-10 w-10"
                     >
@@ -77,7 +85,7 @@ const year = new Date().getFullYear();
                         href="https://bsky.app/profile/jhony.dev"
                         target="_blank"
                         rel="noopener noreferrer"
-                        ariaLabel="Jonathan on Bluesky"
+                        ariaLabel={t(locale, 'blueskyJonathan')}
                         title="Bluesky"
                         className="h-10 w-10"
                     >
@@ -88,14 +96,14 @@ const year = new Date().getFullYear();
 
             <div class="md:justify-self-end">
                 <nav
-                    aria-label="Footer links"
+                    aria-label={t(locale, 'footerLinks')}
                     class="flex flex-col items-start gap-2"
                 >
                     {
                         navigation.map((item) => (
                             <a
                                 href={item.href}
-                                class="inline-flex rounded-full px-3 py-1.5 font-mono text-xs text-ink-muted no-underline transition-all duration-200 hover:bg-canvas-inset hover:text-ink active:-translate-y-px"
+                                class="inline-flex rounded-full px-3 py-1.5 font-display text-xs text-label no-underline transition-all duration-200 hover:bg-paper-hover hover:text-heading active:-translate-y-px"
                             >
                                 {item.label}
                             </a>
@@ -105,9 +113,9 @@ const year = new Date().getFullYear();
             </div>
         </div>
 
-        <div class="mt-8 border-t border-line pt-4">
-            <p class="m-0 font-mono text-xs text-ink-faint">
-                &copy; {year} Jonathan Ortega
+        <div class="mt-8 border-t border-rule-paper pt-4">
+            <p class="m-0 font-display text-xs text-label">
+                {t(locale, 'copyright', { year })}
             </p>
         </div>
     </div>

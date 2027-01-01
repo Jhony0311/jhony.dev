@@ -2,69 +2,119 @@
 import '../styles/global.css';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import SiteNavigation from '../components/layout/SiteNavigation.astro';
+import {
+    absoluteUrl,
+    defaultLocale,
+    locales,
+    localizePath,
+    parseLocale,
+    stripLocalePrefix,
+} from '../i18n/locales';
+import { t } from '../i18n/ui';
+import { localesForPath, pageCanonical } from '../i18n/garden-availability';
 
 interface Props {
     title?: string;
     description?: string;
 }
 
+const locale = parseLocale(Astro.currentLocale);
 const {
-    title = 'Jonathan Ortega · Software Engineer',
-    description = 'Personal website and digital garden of notes, essays, and code snippets.',
+    title = t(locale, 'siteTitle'),
+    description = t(locale, 'siteDescription'),
 } = Astro.props;
+const path = stripLocalePrefix(Astro.url.pathname);
+const availableLocales = localesForPath(path);
+const site = Astro.site?.href ?? 'https://jhony.dev';
+const canonicalPath = pageCanonical(path, locale, site);
+const defaultAlternate = availableLocales.includes(defaultLocale)
+    ? defaultLocale
+    : availableLocales[0];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
-        <!-- Anti-flicker: set dark class before first paint from cookie, fallback to system -->
+        <meta name="color-scheme" content="light dark" />
         <script is:inline>
             (function () {
-                function getCookie(name) {
-                    var re = new RegExp(
-                        '(?:^|; )' +
-                            name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-                            '=([^;]*)',
-                    );
-                    var m = document.cookie.match(re);
-                    return m ? decodeURIComponent(m[1]) : undefined;
-                }
-                var theme = getCookie('theme');
-                var isDark;
-                if (theme === 'dark') {
-                    isDark = true;
-                } else if (theme === 'light') {
-                    isDark = false;
-                } else {
-                    isDark = window.matchMedia(
-                        '(prefers-color-scheme: dark)',
-                    ).matches;
-                    if (!theme) {
-                        document.cookie =
-                            'theme=system; max-age=31536000; path=/; SameSite=Lax';
+                var stored = null;
+                try {
+                    stored = localStorage.getItem('theme');
+                } catch (e) {}
+                var dark =
+                    stored === 'dark' ||
+                    (stored !== 'light' &&
+                        matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            })();
+        </script>
+        <script is:inline>
+            (function () {
+                var media = matchMedia('(prefers-color-scheme: dark)');
+                media.addEventListener('change', function (event) {
+                    var stored = null;
+                    try {
+                        stored = localStorage.getItem('theme');
+                    } catch (e) {}
+                    if (stored === 'light' || stored === 'dark') {
+                        return;
                     }
-                }
-                document.documentElement.classList.toggle('dark', isDark);
+                    document.documentElement.dataset.theme = event.matches
+                        ? 'dark'
+                        : 'light';
+                });
             })();
         </script>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <script is:inline>
+            (function () {
+                var stored = null;
+                try {
+                    stored = localStorage.getItem('code-ligatures');
+                } catch (e) {}
+                document.documentElement.dataset.ligatures =
+                    stored === 'off' ? 'off' : 'on';
+            })();
+        </script>
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@700&display=swap"
             rel="stylesheet"
         />
         <meta name="description" content={description} />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        {
+            locales
+                .filter((code) => availableLocales.includes(code))
+                .map((code) => (
+                    <link
+                        rel="alternate"
+                        hreflang={code}
+                        href={absoluteUrl(localizePath(code, path), site)}
+                    />
+                ))
+        }
+        {
+            defaultAlternate ? (
+                <link
+                    rel="alternate"
+                    hreflang="x-default"
+                    href={absoluteUrl(localizePath(defaultAlternate, path), site)}
+                />
+            ) : null
+        }
+        <link rel="canonical" href={canonicalPath} />
     </head>
     <body>
         <SiteNavigation />
 
-        <main class="bg-canvas-subtle">
+        <main class="bg-paper">
             <slot />
         </main>
 
