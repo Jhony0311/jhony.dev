@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stickers de etapa · final</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16243F; --cream:#F1E6D2; --cream-2:#E7D9C0; --choc:#4A2E22; --caramel:#D39A5E; --olive:#55603A; --sage:#A3AE8C; --pink:#F2A7C3; --ink:#141414;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif; --serif:"Source Serif 4",Georgia,serif; --mono:"Space Mono",ui-monospace,monospace;
+  --rule-cream:rgb(74 46 34 / .25); --rule-navy:rgb(241 230 210 / .22);
+}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;background:#E9DDC8;color:var(--choc);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.sheet-top{background:var(--navy);color:var(--cream);padding:36px 56px 40px}
+.sheet-top .k{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--sage);font-size:18px;margin:0 0 8px}
+.sheet-top h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:84px;line-height:.85;margin:0 0 12px}
+.sheet-top p{margin:0 0 6px;max-width:110ch;font-size:18px;line-height:1.5}
+.pad{padding:0 56px}
+.cap{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:16px;color:var(--olive);margin:28px 0 8px}
+.spec{border:1px solid rgb(74 46 34 / .35);overflow:visible}
+.cream-s{background:var(--cream)}
+.inner{padding:10px 40px 16px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:28px 0 48px;font-size:15px;line-height:1.55}
+.notes b{display:block;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:17px;color:var(--navy);margin-bottom:4px}
+
+.row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:20px 16px 18px;border-bottom:1px solid var(--rule-cream);color:var(--navy)}
+.row .t{font-family:var(--display);font-weight:700;font-size:34px;line-height:.98;text-transform:uppercase}
+.row .m{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.row .p{font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.10em;color:var(--choc)}
+.row.hover{background:var(--cream-2)}
+
+.entry{padding:36px 56px 40px;background:var(--navy);color:var(--cream)}
+.entry .meta{display:flex;justify-content:space-between;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:18px;color:var(--sage);border-top:1px solid var(--rule-navy);padding-top:12px}
+.entry h3{margin:14px 0 16px;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:72px;line-height:.9;color:var(--cream);max-width:18ch}
+.entry .under{display:flex;align-items:center;gap:16px}
+.entry .type{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:20px;color:var(--sage)}
+
+.door{padding:32px 56px 28px;background:var(--navy);color:var(--cream)}
+.door .dh{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.door .dh .n{font-family:var(--display);font-weight:800;font-size:24px;color:var(--sage)}
+.door .dh h3{margin:0;font-family:var(--display);font-weight:900;font-size:64px;line-height:.85;text-transform:uppercase}
+.door .nrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:16px 0 14px;border-bottom:1px solid var(--rule-navy)}
+.door .nrow .t{font-family:var(--display);font-weight:700;font-size:30px;line-height:.98;text-transform:uppercase;color:var(--cream)}
+.door .nrow .m{display:flex;align-items:center;gap:14px}
+.door .nrow .p{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+
+/* Final sticker: A + glyph of D */
+.st{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  padding:3px 9px 3px 7px;line-height:1;
+}
+.st svg{width:16px;height:16px;flex:none;display:block;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+.st .lab{display:block;padding-top:1px}
+.st.seedling{background:var(--caramel);transform:rotate(-5deg)}
+.st.budding{background:var(--pink);transform:rotate(4deg)}
+.st.evergreen{background:var(--sage);transform:rotate(-3deg)}
+.row.hover .st, .nrow.hover .st{transform:rotate(0deg);transition:transform 150ms cubic-bezier(0.2,0,0,1)}
+.rm .st{transition:none !important}
+.rm .row.hover .st.seedling{transform:rotate(-5deg) !important}
+.rm .row.hover .st.budding{transform:rotate(4deg) !important}
+.rm .row.hover .st.evergreen{transform:rotate(-3deg) !important}
+
+.trio{display:flex;gap:56px;align-items:center;padding:36px 48px 40px}
+.trio.cream{background:var(--cream)}
+.trio.navy{background:var(--navy)}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.nm{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--olive)}
+.trio.navy .nm{color:var(--sage)}
+
+.filters{background:var(--cream);padding:28px 40px 32px;display:flex;flex-direction:column;gap:16px}
+.fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flab{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--olive);margin-right:6px;min-width:52px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:2px solid var(--navy);background:transparent;color:var(--choc);font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.10em;cursor:pointer}
+.fbtn.on{background:var(--navy);color:var(--cream)}
+.sw{width:12px;height:12px;border:2px solid var(--ink);display:inline-block;flex:none}
+.sw.seedling{background:var(--caramel)}
+.sw.budding{background:var(--pink)}
+.sw.evergreen{background:var(--sage)}
+.fbtn.on .sw{border-color:var(--cream)}
+
+.zoombox{background:var(--cream);padding:28px 40px 36px}
+.zoomrow{display:flex;gap:48px;align-items:center}
+
+.mobile{width:390px;max-width:100%}
+.mobile .inner,.mobile .entry,.mobile .door,.mobile .filters,.mobile .trio{padding-left:20px;padding-right:20px}
+.mobile .row{grid-template-columns:1fr;align-items:start;gap:10px;padding:14px 0}
+.mobile .row .t{font-size:26px}
+.mobile .row .m{align-items:flex-start;text-align:left}
+.mobile .entry h3{font-size:42px}
+.mobile .door .dh h3{font-size:48px}
+.mobile .door .nrow{grid-template-columns:1fr;gap:10px}
+.mobile .door .nrow .t{font-size:24px}
+.mobile .trio{gap:28px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+
+@media (max-width:700px){
+  .sheet-top{padding:28px 20px 30px}
+  .sheet-top h1{font-size:52px}
+  .sheet-top p{font-size:16px}
+  .pad{padding:0 0}
+  .notes{grid-template-columns:1fr}
+  .desk-only{display:none}
+  .inner,.entry,.door,.filters{padding-left:20px;padding-right:20px}
+}
+@media (min-width:701px){ .mob-only{display:none} }
+@media (prefers-reduced-motion: reduce){
+  .st{transition:none !important}
+  .row.hover .st.seedling, .nrow.hover .st.seedling{transform:rotate(-5deg)}
+  .row.hover .st.budding, .nrow.hover .st.budding{transform:rotate(4deg)}
+  .row.hover .st.evergreen, .nrow.hover .st.evergreen{transform:rotate(-3deg)}
+}
+</style>
+</head>
+<body>
+<div class="sheet-top">
+  <p class="k">jhony.dev · opción 4 mix · stickers de etapa</p>
+  <h1>Sticker final</h1>
+  <p>A con el rosa confirmado, más el glifo de D delante de la etiqueta. Seedling caramelo −5°, Budding rosa +4°, Evergreen sage −3°. Texto y glifo en ink, borde ink de 2.5px, sombra dura ink. Space Mono 700, 12px. El glifo es de Tabler Icons a 16px (seedling, plant, tree), trazo 2, y va a 6px de la palabra.</p>
+  <p>Al pasar por la fila el sticker se endereza. Con movimiento reducido se queda en su rotación. El filtro de etapa no usa el sticker entero: lleva un cuadrado de color de 12px y el nombre.</p>
+</div>
+
+<div class="desk-only">
+  <p class="cap pad">Las tres etapas · crema</p>
+  <div class="pad"><div class="spec" id="zoom-src">
+<div class="trio cream">
+  <div class="cell"><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span><span class="nm">Seedling · −5°</span></div>
+  <div class="cell"><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span><span class="nm">Budding · +4°</span></div>
+  <div class="cell"><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span><span class="nm">Evergreen · −3°</span></div>
+</div></div></div>
+  <p class="cap pad">Las tres etapas · navy</p>
+  <div class="pad"><div class="spec">
+<div class="trio navy">
+  <div class="cell"><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span><span class="nm">Seedling · −5°</span></div>
+  <div class="cell"><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span><span class="nm">Budding · +4°</span></div>
+  <div class="cell"><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span><span class="nm">Evergreen · −3°</span></div>
+</div></div></div>
+
+  <p class="cap pad">(a) Fila del catálogo · crema · la segunda fila en hover, sticker recto</p>
+  <div class="pad"><div class="spec cream-s"><div class="inner">
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code · Note · Edited Dec 12, 2026</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span></span></a>
+<a class="row hover" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code · Essay · Edited Nov 28, 2026</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product · Snippet · Edited Oct 3, 2026</span><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span></span></a></div></div></div>
+
+  <p class="cap pad">(b) Cabecera de una entrada · navy</p>
+  <div class="pad"><div class="spec">
+<div class="entry">
+  <div class="meta"><span>Code</span><span>Edited Nov 28, 2026</span></div>
+  <h3>Mocks as a contract between front end and backend</h3>
+  <div class="under"><span class="type">Essay</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></div>
+</div></div></div>
+
+  <p class="cap pad">(c) Superficie navy · las tres etapas · Budding en hover</p>
+  <div class="pad"><div class="spec">
+<div class="door">
+  <div class="dh"><span class="n">02</span><h3>Garden</h3></div>
+  <div class="nrow"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span></span></div>
+  <div class="nrow hover"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></span></div>
+  <div class="nrow"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span></span></div>
+</div></div></div>
+
+  <p class="cap pad">Filtro del garden · crema · cuadrado de color + nombre, sin rotación</p>
+  <div class="pad"><div class="spec">
+<div class="filters">
+  <div class="fgroup"><span class="flab">Type</span><button type="button" class="fbtn on" aria-pressed="true">All</button><button type="button" class="fbtn" aria-pressed="false">Essay</button><button type="button" class="fbtn" aria-pressed="false">Note</button><button type="button" class="fbtn" aria-pressed="false">Snippet</button></div>
+  <div class="fgroup"><span class="flab">Stage</span><button type="button" class="fbtn" aria-pressed="false"><i class="sw seedling" aria-hidden="true"></i>Seedling</button><button type="button" class="fbtn" aria-pressed="false"><i class="sw budding" aria-hidden="true"></i>Budding</button><button type="button" class="fbtn on" aria-pressed="true"><i class="sw evergreen" aria-hidden="true"></i>Evergreen</button></div>
+</div></div></div>
+
+  <p class="cap pad">Movimiento reducido · la fila en hover no endereza el sticker</p>
+  <div class="pad"><div class="spec cream-s rm"><div class="inner">
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code · Note · Edited Dec 12, 2026</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span></span></a>
+<a class="row hover" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code · Essay · Edited Nov 28, 2026</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product · Snippet · Edited Oct 3, 2026</span><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span></span></a></div></div></div>
+</div>
+
+<div class="mob-only">
+  <p class="cap pad">390 · las tres etapas · crema y navy</p>
+  <div class="pad"><div class="mobile"><div class="spec">
+<div class="trio cream">
+  <div class="cell"><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span><span class="nm">Seedling · −5°</span></div>
+  <div class="cell"><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span><span class="nm">Budding · +4°</span></div>
+  <div class="cell"><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span><span class="nm">Evergreen · −3°</span></div>
+</div></div></div></div>
+  <div class="pad" style="margin-top:12px"><div class="mobile"><div class="spec">
+<div class="trio navy">
+  <div class="cell"><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span><span class="nm">Seedling · −5°</span></div>
+  <div class="cell"><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span><span class="nm">Budding · +4°</span></div>
+  <div class="cell"><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span><span class="nm">Evergreen · −3°</span></div>
+</div></div></div></div>
+
+  <p class="cap pad">390 · catálogo · la segunda fila en hover</p>
+  <div class="pad"><div class="mobile"><div class="spec cream-s"><div class="inner">
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code · Note · Edited Dec 12, 2026</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span></span></a>
+<a class="row hover" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code · Essay · Edited Nov 28, 2026</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product · Snippet · Edited Oct 3, 2026</span><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span></span></a></div></div></div></div>
+
+  <p class="cap pad">390 · cabecera de entrada</p>
+  <div class="pad"><div class="mobile"><div class="spec">
+<div class="entry">
+  <div class="meta"><span>Code</span><span>Edited Nov 28, 2026</span></div>
+  <h3>Mocks as a contract between front end and backend</h3>
+  <div class="under"><span class="type">Essay</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></div>
+</div></div></div></div>
+
+  <p class="cap pad">390 · superficie navy</p>
+  <div class="pad"><div class="mobile"><div class="spec">
+<div class="door">
+  <div class="dh"><span class="n">02</span><h3>Garden</h3></div>
+  <div class="nrow"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span></span></div>
+  <div class="nrow hover"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></span></div>
+  <div class="nrow"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span></span></div>
+</div></div></div></div>
+
+  <p class="cap pad">390 · filtro del garden</p>
+  <div class="pad"><div class="mobile"><div class="spec">
+<div class="filters">
+  <div class="fgroup"><span class="flab">Type</span><button type="button" class="fbtn on" aria-pressed="true">All</button><button type="button" class="fbtn" aria-pressed="false">Essay</button><button type="button" class="fbtn" aria-pressed="false">Note</button><button type="button" class="fbtn" aria-pressed="false">Snippet</button></div>
+  <div class="fgroup"><span class="flab">Stage</span><button type="button" class="fbtn" aria-pressed="false"><i class="sw seedling" aria-hidden="true"></i>Seedling</button><button type="button" class="fbtn" aria-pressed="false"><i class="sw budding" aria-hidden="true"></i>Budding</button><button type="button" class="fbtn on" aria-pressed="true"><i class="sw evergreen" aria-hidden="true"></i>Evergreen</button></div>
+</div></div></div></div>
+
+  <p class="cap pad">390 · movimiento reducido</p>
+  <div class="pad"><div class="mobile"><div class="spec cream-s rm"><div class="inner">
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code · Note · Edited Dec 12, 2026</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 20l0 -10" /></svg><span class="lab">seedling</span></span></span></a>
+<a class="row hover" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code · Essay · Edited Nov 28, 2026</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4" /> <path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /> <path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /> <path d="M12 15l0 -6" /></svg><span class="lab">budding</span></span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product · Snippet · Edited Oct 3, 2026</span><span class="st evergreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13l-2 -2" /> <path d="M12 12l2 -2" /> <path d="M12 21v-13" /> <path d="M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005" /></svg><span class="lab">evergreen</span></span></span></a></div></div></div></div>
+</div>
+
+<div class="pad notes">
+  <div><b>Decisiones</b>Glifo de Tabler antes de la etiqueta, 16×16, trazo ink 2 (en el viewBox de 24). Separación de 6px. Padding 3px 9px 3px 7px. El glifo es decorativo (aria-hidden); la etapa se lee en el texto.</div>
+  <div><b>Filtro</b>Los botones de etapa siguen siendo toggles cuadrados. Solo añaden un cuadrado de 12px con el relleno de la etapa y borde ink de 2px. No meten el sticker girado dentro del botón.</div>
+</div>
+</body>
+</html>

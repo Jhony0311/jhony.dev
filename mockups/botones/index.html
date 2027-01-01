@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botones · jhony.dev · opción 4 mix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16243F; --cream:#F1E6D2; --cream-2:#E7D9C0; --choc:#4A2E22; --caramel:#D39A5E; --ink:#141414;
+  --dis-cream:#958171; --dis-navy:#8E8F90;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif; --serif:"Source Serif 4",Georgia,serif; --mono:"Space Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--choc);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:0 auto;padding:0 28px}
+.lbl{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+
+/* ---------- page chrome ---------- */
+.top{background:var(--navy);color:var(--cream);padding:40px 0 44px}
+.top .k{color:#A3AE8C;font-size:18px;margin:0 0 8px}
+.top h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:96px;line-height:.85;margin:0 0 14px}
+.top p{margin:0;max-width:70ch;font-size:18px;line-height:1.5}
+.variant{padding:56px 0 64px;border-bottom:1px solid rgb(74 46 34 / .25)}
+.vhead{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start;margin-bottom:28px}
+.vhead .id{font-family:var(--display);font-weight:900;font-size:110px;line-height:.8;color:var(--navy)}
+.vhead h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:60px;line-height:.9;color:var(--navy);margin:0 0 10px}
+.vhead p{margin:0 0 6px;font-size:17px;line-height:1.5;max-width:90ch}
+.vhead .font{font-family:var(--mono);font-size:13px;color:var(--choc)}
+.surfaces{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.surface{padding:26px 18px 30px;border:1px solid transparent;min-width:0}
+.surface.cream{background:var(--cream);border-color:rgb(74 46 34 / .3);color:var(--choc)}
+.surface.navy{background:var(--navy);color:var(--cream)}
+.surface h3{margin:0 0 18px;font-size:18px}
+.surface.cream h3{color:#55603A}
+.surface.navy h3{color:#A3AE8C}
+table{border-collapse:collapse;width:100%}
+th{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:16px;text-align:left;padding:0 0 10px}
+td{padding:14px 12px 18px 0;vertical-align:middle}
+td.rowlbl{font-family:var(--mono);font-size:12px;white-space:nowrap;padding-right:14px;width:1%}
+.surface.cream td.rowlbl{color:var(--choc)}
+.surface.navy td.rowlbl{color:#A3AE8C}
+.tokens{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tokens div{font-size:15px;line-height:1.55}
+.tokens b{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:17px;display:block;margin-bottom:4px}
+.context{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.door{padding:32px 32px 36px}
+.door.cream{background:var(--cream);border:1px solid rgb(74 46 34 / .3)}
+.door.navy{background:var(--navy);color:var(--cream)}
+.door .n{font-family:var(--display);font-weight:800;font-size:22px;color:#55603A;margin-right:12px}
+.door.navy .n{color:#A3AE8C}
+.door h4{display:inline;font-family:var(--display);font-weight:900;font-size:64px;line-height:.85;text-transform:uppercase;color:var(--navy)}
+.door.navy h4{color:var(--cream)}
+.door p{font-size:17px;line-height:1.55;margin:18px 0 26px;max-width:48ch}
+.door .actions{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.ctx-label{font-family:var(--mono);font-size:12px;margin:0 0 10px}
+.ctx-wrap{display:contents}
+
+/* ---------- the single button component ---------- */
+.btn{
+  --fill:transparent; --fg:currentColor; --bd:currentColor; --sh:transparent; --sx:0px; --sy:0px; --tx:0px; --ty:0px;
+  display:inline-flex;align-items:center;gap:.45em;
+  background:var(--fill);color:var(--fg);border:2px solid var(--bd);border-radius:0;
+  box-shadow:var(--sx) var(--sy) 0 var(--sh);
+  transform:translate(var(--tx),var(--ty));
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform 120ms cubic-bezier(.2,0,0,1), box-shadow 120ms cubic-bezier(.2,0,0,1), background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  -webkit-appearance:none;appearance:none;margin:0;
+}
+.btn .arw{display:inline-block;transition:transform 120ms cubic-bezier(.2,0,0,1)}
+.btn:focus{outline:none}
+.btn:focus-visible,.btn.s-focus{outline:3px solid var(--focus);outline-offset:4px}
+.surface.cream,.door.cream{--focus:var(--navy)}
+.surface.navy,.door.navy{--focus:var(--caramel)}
+.btn:disabled,.btn.s-disabled{cursor:not-allowed}
+
+/* ===== A · SELLO — Space Mono ===== */
+.btn-a{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.01em;padding:12px 18px 11px}
+.surface.cream .btn-a,.door.cream .btn-a{--fill:var(--cream);--fg:var(--ink);--bd:var(--ink);--sh:var(--choc);--sx:4px;--sy:4px}
+.surface.navy .btn-a,.door.navy .btn-a{--fill:var(--cream);--fg:var(--ink);--bd:var(--cream);--sh:var(--caramel);--sx:4px;--sy:4px}
+.btn-a:hover,.btn-a.s-hover{--sx:6px;--sy:6px;--tx:-2px;--ty:-2px}
+.btn-a:active,.btn-a.s-active{--sx:0px;--sy:0px;--tx:4px;--ty:4px}
+.surface.cream .btn-a:hover,.surface.cream .btn-a.s-hover,.door.cream .btn-a:hover{--fill:#E7D9C0}
+.surface.cream .btn-a:disabled,.surface.cream .btn-a.s-disabled,.door.cream .btn-a:disabled{--fill:transparent;--fg:var(--dis-cream);--bd:var(--dis-cream);--sh:transparent;--sx:0px;--sy:0px;border-style:dashed;transform:none}
+.surface.navy .btn-a:disabled,.surface.navy .btn-a.s-disabled,.door.navy .btn-a:disabled{--fill:transparent;--fg:var(--dis-navy);--bd:var(--dis-navy);--sh:transparent;--sx:0px;--sy:0px;border-style:dashed;transform:none}
+
+/* ===== B · CONTORNO — Big Shoulders Display ===== */
+.btn-b{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.08em;padding:9px 18px 5px;border-width:2px}
+.surface.cream .btn-b,.door.cream .btn-b{--fill:transparent;--fg:var(--navy);--bd:var(--navy);--sh:var(--choc)}
+.surface.navy .btn-b,.door.navy .btn-b{--fill:transparent;--fg:var(--cream);--bd:var(--cream);--sh:var(--caramel)}
+.btn-b:hover,.btn-b.s-hover{--sx:4px;--sy:4px}
+.btn-b:hover .arw,.btn-b.s-hover .arw{transform:translateX(3px)}
+.btn-b:active,.btn-b.s-active{--sx:0px;--sy:0px;--tx:2px;--ty:2px}
+.surface.cream .btn-b:hover,.surface.cream .btn-b.s-hover,.door.cream .btn-b:hover,
+.surface.cream .btn-b:active,.surface.cream .btn-b.s-active,.door.cream .btn-b:active{--fill:var(--cream-2)}
+.surface.navy .btn-b:hover,.surface.navy .btn-b.s-hover,.door.navy .btn-b:hover,
+.surface.navy .btn-b:active,.surface.navy .btn-b.s-active,.door.navy .btn-b:active{--fill:rgb(241 230 210 / .08)}
+.surface.cream .btn-b:disabled,.surface.cream .btn-b.s-disabled,.door.cream .btn-b:disabled{--fg:var(--dis-cream);--bd:var(--dis-cream);--fill:transparent;--sx:0px;--sy:0px;border-style:dashed;transform:none}
+.surface.navy .btn-b:disabled,.surface.navy .btn-b.s-disabled,.door.navy .btn-b:disabled{--fg:var(--dis-navy);--bd:var(--dis-navy);--fill:transparent;--sx:0px;--sy:0px;border-style:dashed;transform:none}
+
+/* ===== C · BLOQUE — Big Shoulders Display ===== */
+.btn-c{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.08em;padding:9px 18px 5px}
+.surface.cream .btn-c,.door.cream .btn-c{--fill:var(--navy);--fg:var(--cream);--bd:var(--navy);--sh:var(--choc);--sx:4px;--sy:4px}
+.surface.navy .btn-c,.door.navy .btn-c{--fill:var(--cream);--fg:var(--navy);--bd:var(--cream);--sh:var(--caramel);--sx:4px;--sy:4px}
+.surface.cream .btn-c:hover,.surface.cream .btn-c.s-hover,.door.cream .btn-c:hover{--fill:var(--choc);--bd:var(--choc);--sx:6px;--sy:6px;--tx:-2px;--ty:-2px}
+.surface.navy .btn-c:hover,.surface.navy .btn-c.s-hover,.door.navy .btn-c:hover{--fill:var(--caramel);--bd:var(--caramel);--fg:var(--navy);--sx:6px;--sy:6px;--tx:-2px;--ty:-2px}
+.btn-c:active,.btn-c.s-active{--sx:0px;--sy:0px;--tx:4px;--ty:4px}
+.surface.cream .btn-c:disabled,.surface.cream .btn-c.s-disabled,.door.cream .btn-c:disabled{--fill:transparent;--fg:var(--dis-cream);--bd:var(--dis-cream);--sx:0px;--sy:0px;border-style:dashed;transform:none}
+.surface.navy .btn-c:disabled,.surface.navy .btn-c.s-disabled,.door.navy .btn-c:disabled{--fill:transparent;--fg:var(--dis-navy);--bd:var(--dis-navy);--sx:0px;--sy:0px;border-style:dashed;transform:none}
+
+@media (prefers-reduced-motion: reduce){.btn,.btn .arw{transition:none}}
+
+/* ---------- mobile ---------- */
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  .top{padding:28px 0 30px}
+  .top h1{font-size:60px}
+  .top p{font-size:16px}
+  .variant{padding:36px 0 44px}
+  .vhead{grid-template-columns:1fr;gap:6px}
+  .vhead .id{font-size:72px}
+  .vhead h2{font-size:44px}
+  .surfaces,.tokens,.context{grid-template-columns:1fr;gap:16px}
+  .surface{padding:20px 16px 22px}
+  table,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 12px;padding:12px 0 8px;border-top:1px solid rgb(128 128 128 / .3)}
+  td{padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  td.rowlbl{grid-column:1 / -1;width:auto;padding:0}
+  td[data-state]::before{content:attr(data-state);font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:14px}
+  .surface.cream td[data-state]::before{color:#55603A}
+  .surface.navy td[data-state]::before{color:#A3AE8C}
+  .door{padding:24px 18px 28px}
+  .door h4{font-size:50px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <p class="lbl k">jhony.dev · opción 4 mix · exploración de botones</p>
+  <h1>Un solo botón</h1>
+  <p>Un único componente para links y acciones, con un toque neo-brutal sin colorido. Tres variantes, cada una en cinco estados (forzados con clases) sobre crema y sobre navy. Deshabilitado: borde punteado, sin sombra, texto atenuado.</p>
+</div></div>
+<section class="variant" id="v-A"><div class="wrap">
+  <div class="vhead"><div class="id">A</div><div><h2>Sello</h2><p>Sello de tinta: relleno crema, borde de 2px y sombra dura de 4px en reposo. En hover la sombra crece a 6px y el botón sube 2px; al presionar se hunde hasta la posición de su sombra y esta desaparece.</p><p class="font">Etiqueta: Space Mono 700, 14px. Por qué: la monoespaciada de sello/etiqueta refuerza la idea de tampón de caucho y separa el botón del display del póster sin volver a la mono en titulares.</p></div></div>
+  <div class="surfaces"><div class="surface cream" data-variant="A" data-surface="cream">
+    <h3 class="lbl">Sobre crema</h3>
+    <table>
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Active / pressed</th><th>Focus-visible</th><th>Disabled</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlbl">link &lt;a&gt;</td><td data-state="Default"><a class="btn btn-a" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Hover"><a class="btn btn-a s-hover" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Active / pressed"><a class="btn btn-a s-active" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Focus-visible"><a class="btn btn-a s-focus" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Disabled"><a class="btn btn-a s-disabled" href="#" aria-disabled="true" tabindex="-1">More about me <span class="arw" aria-hidden="true">→</span></a></td></tr>
+        <tr><td class="rowlbl">acción &lt;button&gt;</td><td data-state="Default"><button class="btn btn-a" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Hover"><button class="btn btn-a s-hover" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Active / pressed"><button class="btn btn-a s-active" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Focus-visible"><button class="btn btn-a s-focus" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Disabled"><button class="btn btn-a s-disabled" type="button" disabled>Send email <span class="arw" aria-hidden="true">→</span></button></td></tr>
+      </tbody>
+    </table>
+  </div><div class="surface navy" data-variant="A" data-surface="navy">
+    <h3 class="lbl">Sobre navy</h3>
+    <table>
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Active / pressed</th><th>Focus-visible</th><th>Disabled</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlbl">link &lt;a&gt;</td><td data-state="Default"><a class="btn btn-a" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Hover"><a class="btn btn-a s-hover" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Active / pressed"><a class="btn btn-a s-active" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Focus-visible"><a class="btn btn-a s-focus" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Disabled"><a class="btn btn-a s-disabled" href="#" aria-disabled="true" tabindex="-1">More about me <span class="arw" aria-hidden="true">→</span></a></td></tr>
+        <tr><td class="rowlbl">acción &lt;button&gt;</td><td data-state="Default"><button class="btn btn-a" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Hover"><button class="btn btn-a s-hover" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Active / pressed"><button class="btn btn-a s-active" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Focus-visible"><button class="btn btn-a s-focus" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Disabled"><button class="btn btn-a s-disabled" type="button" disabled>Send email <span class="arw" aria-hidden="true">→</span></button></td></tr>
+      </tbody>
+    </table>
+  </div></div>
+  <div class="tokens"><div><b>Adaptación sobre crema</b>Sobre crema: relleno #F1E6D2, borde 2px ink #141414, sombra 4px chocolate #4A2E22, texto ink (14.9:1). Hover: relleno #E7D9C0, sombra 6px. Borde ink contra crema 14.9:1.</div><div><b>Adaptación sobre navy</b>Sobre navy: relleno #F1E6D2, borde 2px crema (el borde ink sería invisible sobre navy, 1.19:1), sombra 4px caramelo #D39A5E (6.3:1 contra navy), texto ink sobre crema (14.9:1).</div></div>
+  <div class="context"><div>
+    <p class="ctx-label">En contexto · puerta About (crema)</p>
+    <div class="door cream">
+      <div><span class="n">01</span><h4>About</h4></div>
+      <p>I've been building for the web since 2011: campaign sites and team leadership at Mod Op, a digital wallet and its design system at Zinli, and today React work at Pinterest. Somewhere along the way I became the person who connects what product wants, what design imagines, and what engineering can ship.</p>
+      <div class="actions"><a class="btn btn-a" href="#">More about me <span class="arw" aria-hidden="true">→</span></a><button class="btn btn-a" type="button">Copy email</button></div>
+    </div>
+  </div><div>
+    <p class="ctx-label">En contexto · cierre de contacto (navy)</p>
+    <div class="door navy">
+      <div><h4>Let's talk.</h4></div>
+      <p>I'm open to new roles and to invitations to speak at talks and events.</p>
+      <div class="actions"><button class="btn btn-a" type="button">Send email <span class="arw" aria-hidden="true">→</span></button><button class="btn btn-a" type="button">Copy email</button></div>
+    </div>
+  </div></div>
+</div></section>
+<section class="variant" id="v-B"><div class="wrap">
+  <div class="vhead"><div class="id">B</div><div><h2>Contorno</h2><p>Solo contorno: fondo transparente, borde de 2px del color del texto, sin sombra en reposo. En hover aparece una sombra dura de 4px y la flecha avanza 3px; al presionar la sombra se colapsa y el botón se desplaza 2px.</p><p class="font">Etiqueta: Big Shoulders Display 800, 22px, mayúsculas, tracking .08em. Por qué: mantiene la voz de cartel del mix y el contorno fino no compite con los titulares.</p></div></div>
+  <div class="surfaces"><div class="surface cream" data-variant="B" data-surface="cream">
+    <h3 class="lbl">Sobre crema</h3>
+    <table>
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Active / pressed</th><th>Focus-visible</th><th>Disabled</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlbl">link &lt;a&gt;</td><td data-state="Default"><a class="btn btn-b" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Hover"><a class="btn btn-b s-hover" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Active / pressed"><a class="btn btn-b s-active" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Focus-visible"><a class="btn btn-b s-focus" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Disabled"><a class="btn btn-b s-disabled" href="#" aria-disabled="true" tabindex="-1">More about me <span class="arw" aria-hidden="true">→</span></a></td></tr>
+        <tr><td class="rowlbl">acción &lt;button&gt;</td><td data-state="Default"><button class="btn btn-b" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Hover"><button class="btn btn-b s-hover" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Active / pressed"><button class="btn btn-b s-active" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Focus-visible"><button class="btn btn-b s-focus" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Disabled"><button class="btn btn-b s-disabled" type="button" disabled>Send email <span class="arw" aria-hidden="true">→</span></button></td></tr>
+      </tbody>
+    </table>
+  </div><div class="surface navy" data-variant="B" data-surface="navy">
+    <h3 class="lbl">Sobre navy</h3>
+    <table>
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Active / pressed</th><th>Focus-visible</th><th>Disabled</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlbl">link &lt;a&gt;</td><td data-state="Default"><a class="btn btn-b" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Hover"><a class="btn btn-b s-hover" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Active / pressed"><a class="btn btn-b s-active" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Focus-visible"><a class="btn btn-b s-focus" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Disabled"><a class="btn btn-b s-disabled" href="#" aria-disabled="true" tabindex="-1">More about me <span class="arw" aria-hidden="true">→</span></a></td></tr>
+        <tr><td class="rowlbl">acción &lt;button&gt;</td><td data-state="Default"><button class="btn btn-b" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Hover"><button class="btn btn-b s-hover" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Active / pressed"><button class="btn btn-b s-active" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Focus-visible"><button class="btn btn-b s-focus" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Disabled"><button class="btn btn-b s-disabled" type="button" disabled>Send email <span class="arw" aria-hidden="true">→</span></button></td></tr>
+      </tbody>
+    </table>
+  </div></div>
+  <div class="tokens"><div><b>Adaptación sobre crema</b>Sobre crema: borde y texto navy #16243F (12.5:1). Hover: sombra 4px chocolate #4A2E22 y fondo #E7D9C0. Nota: la sombra caramelo sobre crema da 1.99:1, casi invisible; por eso aquí es chocolate.</div><div><b>Adaptación sobre navy</b>Sobre navy: borde y texto crema #F1E6D2 (12.5:1). Hover: sombra 4px caramelo #D39A5E (6.3:1) y fondo crema al 8%.</div></div>
+  <div class="context"><div>
+    <p class="ctx-label">En contexto · puerta About (crema)</p>
+    <div class="door cream">
+      <div><span class="n">01</span><h4>About</h4></div>
+      <p>I've been building for the web since 2011: campaign sites and team leadership at Mod Op, a digital wallet and its design system at Zinli, and today React work at Pinterest. Somewhere along the way I became the person who connects what product wants, what design imagines, and what engineering can ship.</p>
+      <div class="actions"><a class="btn btn-b" href="#">More about me <span class="arw" aria-hidden="true">→</span></a><button class="btn btn-b" type="button">Copy email</button></div>
+    </div>
+  </div><div>
+    <p class="ctx-label">En contexto · cierre de contacto (navy)</p>
+    <div class="door navy">
+      <div><h4>Let's talk.</h4></div>
+      <p>I'm open to new roles and to invitations to speak at talks and events.</p>
+      <div class="actions"><button class="btn btn-b" type="button">Send email <span class="arw" aria-hidden="true">→</span></button><button class="btn btn-b" type="button">Copy email</button></div>
+    </div>
+  </div></div>
+</div></section>
+<section class="variant" id="v-C"><div class="wrap">
+  <div class="vhead"><div class="id">C</div><div><h2>Bloque</h2><p>Bloque sólido invertido: navy sobre crema, crema sobre navy, con sombra dura de 4px. En hover cambia el relleno (chocolate sobre crema, caramelo sobre navy), la sombra crece a 6px y el botón sube 2px; al presionar se hunde.</p><p class="font">Etiqueta: Big Shoulders Display 800, 22px, mayúsculas, tracking .08em. Por qué: el bloque lleno pide la display del póster; es el más cercano al botón actual del mockup, con el toque neo-brutal de la sombra.</p></div></div>
+  <div class="surfaces"><div class="surface cream" data-variant="C" data-surface="cream">
+    <h3 class="lbl">Sobre crema</h3>
+    <table>
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Active / pressed</th><th>Focus-visible</th><th>Disabled</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlbl">link &lt;a&gt;</td><td data-state="Default"><a class="btn btn-c" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Hover"><a class="btn btn-c s-hover" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Active / pressed"><a class="btn btn-c s-active" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Focus-visible"><a class="btn btn-c s-focus" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Disabled"><a class="btn btn-c s-disabled" href="#" aria-disabled="true" tabindex="-1">More about me <span class="arw" aria-hidden="true">→</span></a></td></tr>
+        <tr><td class="rowlbl">acción &lt;button&gt;</td><td data-state="Default"><button class="btn btn-c" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Hover"><button class="btn btn-c s-hover" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Active / pressed"><button class="btn btn-c s-active" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Focus-visible"><button class="btn btn-c s-focus" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Disabled"><button class="btn btn-c s-disabled" type="button" disabled>Send email <span class="arw" aria-hidden="true">→</span></button></td></tr>
+      </tbody>
+    </table>
+  </div><div class="surface navy" data-variant="C" data-surface="navy">
+    <h3 class="lbl">Sobre navy</h3>
+    <table>
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Active / pressed</th><th>Focus-visible</th><th>Disabled</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlbl">link &lt;a&gt;</td><td data-state="Default"><a class="btn btn-c" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Hover"><a class="btn btn-c s-hover" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Active / pressed"><a class="btn btn-c s-active" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Focus-visible"><a class="btn btn-c s-focus" href="#">More about me <span class="arw" aria-hidden="true">→</span></a></td><td data-state="Disabled"><a class="btn btn-c s-disabled" href="#" aria-disabled="true" tabindex="-1">More about me <span class="arw" aria-hidden="true">→</span></a></td></tr>
+        <tr><td class="rowlbl">acción &lt;button&gt;</td><td data-state="Default"><button class="btn btn-c" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Hover"><button class="btn btn-c s-hover" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Active / pressed"><button class="btn btn-c s-active" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Focus-visible"><button class="btn btn-c s-focus" type="button">Send email <span class="arw" aria-hidden="true">→</span></button></td><td data-state="Disabled"><button class="btn btn-c s-disabled" type="button" disabled>Send email <span class="arw" aria-hidden="true">→</span></button></td></tr>
+      </tbody>
+    </table>
+  </div></div>
+  <div class="tokens"><div><b>Adaptación sobre crema</b>Sobre crema: relleno navy #16243F, texto crema (12.5:1), borde navy, sombra 4px chocolate. Hover: relleno chocolate #4A2E22, texto crema (9.96:1).</div><div><b>Adaptación sobre navy</b>Sobre navy: relleno crema #F1E6D2, texto navy (12.5:1), borde crema, sombra 4px caramelo #D39A5E. Hover: relleno caramelo, texto navy (6.3:1).</div></div>
+  <div class="context"><div>
+    <p class="ctx-label">En contexto · puerta About (crema)</p>
+    <div class="door cream">
+      <div><span class="n">01</span><h4>About</h4></div>
+      <p>I've been building for the web since 2011: campaign sites and team leadership at Mod Op, a digital wallet and its design system at Zinli, and today React work at Pinterest. Somewhere along the way I became the person who connects what product wants, what design imagines, and what engineering can ship.</p>
+      <div class="actions"><a class="btn btn-c" href="#">More about me <span class="arw" aria-hidden="true">→</span></a><button class="btn btn-c" type="button">Copy email</button></div>
+    </div>
+  </div><div>
+    <p class="ctx-label">En contexto · cierre de contacto (navy)</p>
+    <div class="door navy">
+      <div><h4>Let's talk.</h4></div>
+      <p>I'm open to new roles and to invitations to speak at talks and events.</p>
+      <div class="actions"><button class="btn btn-c" type="button">Send email <span class="arw" aria-hidden="true">→</span></button><button class="btn btn-c" type="button">Copy email</button></div>
+    </div>
+  </div></div>
+</div></section>
+</body>
+</html>

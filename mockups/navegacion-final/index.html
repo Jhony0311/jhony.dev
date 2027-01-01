@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navegación final · pestaña flotante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16243F; --cream:#F1E6D2; --cream-2:#E7D9C0; --choc:#4A2E22; --caramel:#D39A5E; --olive:#55603A; --sage:#A3AE8C;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif; --serif:"Source Serif 4",Georgia,serif; --mono:"Space Mono",ui-monospace,monospace;
+  --rule-navy:rgb(241 230 210 / .22); --rule-cream:rgb(74 46 34 / .25);
+}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;background:#E9DDC8;color:var(--choc);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button{font:inherit}
+
+.sheet-top{background:var(--navy);color:var(--cream);padding:36px 56px 40px}
+.sheet-top .k{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--sage);font-size:18px;margin:0 0 8px}
+.sheet-top h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:84px;line-height:.85;margin:0 0 12px}
+.sheet-top p{margin:0 0 6px;max-width:96ch;font-size:18px;line-height:1.5}
+.block{padding:36px 0 44px}
+.pad{padding:0 56px}
+.cap{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:16px;color:var(--olive);margin:22px 0 8px}
+.spec{border:1px solid rgb(74 46 34 / .35);overflow:hidden;position:relative}
+.mob-row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.mob-row figure{margin:0}
+.mob-row figcaption,.desk-cap{font-family:var(--mono);font-size:12px;margin:0 0 8px;color:var(--choc)}
+figure{margin:0}
+
+.site{font-family:var(--serif)}
+.wrap{padding:0 56px}
+.wm{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1;white-space:nowrap;color:var(--navy)}
+.nav{display:flex;align-items:center}
+.nav a{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;display:inline-flex;align-items:center;white-space:nowrap;
+  min-height:44px;padding:6px 12px 3px;border:2px solid transparent;color:var(--navy)}
+.on-cream .nav a:hover,.on-cream .nav a.s-hover{border-color:var(--navy);background:var(--cream-2);box-shadow:4px 4px 0 var(--choc)}
+.on-cream .nav a.s-press{border-color:var(--navy);background:var(--cream-2);box-shadow:none;transform:translate(2px,2px)}
+.on-cream .nav a[aria-current]{border-color:var(--navy)}
+
+.socials{display:flex;align-items:center;gap:4px}
+.soc{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:2px solid transparent;color:var(--navy)}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor}
+.socials.ghost .soc.s-hover,.socials.ghost .soc.s-press{border-color:var(--navy);background:var(--cream-2)}
+.socials.ghost .soc.s-press{transform:translate(2px,2px)}
+
+.menu-btn{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:16px;
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:76px;padding:8px 14px 4px;
+  border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.menu-btn.s-hover{background:var(--cream-2);box-shadow:4px 4px 0 var(--choc)}
+.menu-btn.s-press{transform:translate(2px,2px);box-shadow:none;background:var(--cream-2)}
+
+.stage{position:relative;background:var(--navy)}
+.stage .ghero{padding-top:92px}
+.stage.scrolled{background:var(--cream)}
+.stage.scrolled .gcream{padding-top:92px}
+.tab{position:absolute;z-index:3;top:12px;left:56px;right:56px;background:var(--cream);color:var(--navy);
+  border:2px solid var(--navy);box-shadow:4px 4px 0 var(--choc)}
+.tab .bar{display:flex;align-items:center;gap:16px;padding:4px 12px 4px 18px;min-height:56px}
+.tab .wm{font-size:24px;margin-right:auto}
+.tab .nav{gap:6px}
+.tab .nav a{font-size:20px}
+.tab .socials{margin-left:4px;padding-left:14px;border-left:1px solid var(--rule-cream)}
+
+.ghero{background:var(--navy);color:var(--cream);padding:36px 0 48px}
+.ghero .meta{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:20px;color:var(--sage);border-top:1px solid var(--rule-navy);padding-top:12px;margin:0 0 8px}
+.ghero h3{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:148px;line-height:.84;color:var(--cream)}
+.ghero p{margin:14px 0 0;font-size:22px;line-height:1.45;max-width:40ch;color:var(--cream)}
+.gcream{background:var(--cream);color:var(--choc);padding:32px 0 28px}
+.pillars{border-top:2px solid var(--navy)}
+.pillars div{display:grid;grid-template-columns:52px 1fr;align-items:center;padding:10px 0 6px;border-bottom:1px solid var(--rule-cream)}
+.pillars .n{font-family:var(--display);font-weight:700;font-size:22px;color:var(--olive)}
+.pillars .t{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;text-transform:uppercase;color:var(--navy)}
+.rows{margin-top:22px}
+.rows div{padding:12px 0 10px;border-bottom:1px solid var(--rule-cream);font-family:var(--display);font-weight:700;font-size:32px;line-height:.98;text-transform:uppercase;color:var(--navy)}
+
+/* mobile frame */
+.m{width:390px}
+.m .wrap{padding:0 20px}
+.m .ghero{padding:20px 0 32px}
+.m .ghero .meta{font-size:16px}
+.m .ghero h3{font-size:88px}
+.m .ghero p{font-size:18px;margin-top:12px}
+.m .stage .ghero{padding-top:84px}
+.m .tab{top:10px;left:12px;right:12px;box-shadow:4px 4px 0 var(--choc)}
+.m .tab .bar{padding:2px 6px 2px 14px;min-height:52px;gap:8px}
+.m .tab .wm{font-size:20px}
+.m .pillars .t{font-size:30px}
+.m .rows div{font-size:24px}
+
+.m .menu-open .tab{box-shadow:4px 4px 0 var(--choc)}
+.m .panel{border-top:2px solid var(--navy);padding:10px 12px 16px;background:var(--cream)}
+.m .panel .nav{flex-direction:column;align-items:stretch;gap:4px}
+.m .panel .nav a{font-size:44px;font-weight:800;letter-spacing:.04em;min-height:64px;padding:8px 12px 2px;justify-content:flex-start}
+.m .panel .socials{margin-top:12px;padding-top:14px;border-top:2px solid var(--navy);gap:8px}
+.m .panel .socials .soc{width:48px;height:48px}
+.m .panel .socials .soc svg{width:22px;height:22px}
+.m .stage.open .ghero{padding-top:84px;min-height:560px}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;font-size:15px;line-height:1.55}
+.notes b{display:block;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:17px;color:var(--navy);margin-bottom:4px}
+
+@media (max-width:700px){
+  .sheet-top{padding:28px 20px 30px}
+  .sheet-top h1{font-size:56px}
+  .sheet-top p{font-size:16px}
+  .pad{padding:0}
+  .cap{padding:0 20px}
+  .notes{grid-template-columns:1fr;padding:0 20px}
+  .desk-only{display:none}
+  .m{width:390px;border-left:0;border-right:0}
+}
+</style>
+</head>
+<body>
+<div class="sheet-top">
+  <p class="k">jhony.dev · opción 4 mix · navegación final</p>
+  <h1>Pestaña flotante</h1>
+  <p>Escritorio: la pestaña flotante elegida, más baja y más cerca del borde para tapar menos hero. Móvil: la misma pestaña, con wordmark y botón Menu en Contorno. Al abrir, un panel cuelga de la pestaña, con los links apilados y los socials en una fila debajo. Sin desenfoque. Página activa: Garden.</p>
+</div>
+
+<section class="block desk-only" id="desk">
+  <p class="cap pad">1440 · arriba del hero · Garden activo</p>
+  <div class="spec site pad-spec"><div class="stage"><header class="tab on-cream"><div class="bar">
+      <a class="wm" href="#">Jonathan Ortega</a><nav class="nav" aria-label="Principal"><a href="#" aria-current="page">Garden</a><a href="#">About</a><a href="#contacto">Contact</a></nav><div class="socials ghost"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856" /></svg></a></div>
+    </div></header><div class="ghero"><div class="wrap">
+  <p class="meta">Digital garden</p>
+  <h3>Garden</h3>
+  <p>A garden, not a blog. Some of these are half-formed thoughts, some are finished essays, and most are somewhere in between.</p>
+</div></div></div></div>
+
+  <p class="cap pad">1440 · con scroll · la pestaña sigue fija · About hover · Contact pressed · GitHub hover · Bluesky pressed</p>
+  <div class="spec site"><div class="stage scrolled"><header class="tab on-cream"><div class="bar">
+      <a class="wm" href="#">Jonathan Ortega</a><nav class="nav" aria-label="Principal"><a href="#" aria-current="page">Garden</a><a href="#" class="s-hover">About</a><a href="#contacto" class="s-press">Contact</a></nav><div class="socials ghost"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg></a><a class="soc s-hover" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg></a><a class="soc s-press" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856" /></svg></a></div>
+    </div></header><div class="gcream"><div class="wrap">
+  <div class="pillars"><div><span class="n">A</span><span class="t">Code</span></div><div><span class="n">B</span><span class="t">Experience &amp; leadership</span></div><div><span class="n">C</span><span class="t">Product</span></div></div>
+  <div class="rows"><div>Composed components: the design-system pattern nobody uses</div><div>Mocks as a contract between front end and backend</div></div>
+</div></div></div></div>
+
+  <p class="cap pad">1440 · estados sobre la pestaña · Garden activo · About hover · Contact pressed · X hover · LinkedIn pressed</p>
+  <div class="spec site"><div class="stage" style="min-height:96px"><header class="tab on-cream"><div class="bar">
+      <a class="wm" href="#">Jonathan Ortega</a><nav class="nav" aria-label="Principal"><a href="#" aria-current="page">Garden</a><a href="#" class="s-hover">About</a><a href="#contacto" class="s-press">Contact</a></nav><div class="socials ghost"><a class="soc s-hover" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a><a class="soc s-press" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856" /></svg></a></div>
+    </div></header></div></div>
+</section>
+
+<section class="block" id="mob">
+  <p class="cap pad">390 · cerrado, abierto y abierto con estados</p>
+  <div class="mob-row pad">
+    <figure><figcaption>Cerrado · Menu</figcaption>
+      <div class="spec m site" id="m-closed"><div class="stage"><header class="tab on-cream"><div class="bar">
+      <a class="wm" href="#">Jonathan Ortega</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    </div></header><div class="ghero"><div class="wrap">
+  <p class="meta">Digital garden</p>
+  <h3>Garden</h3>
+  <p>A garden, not a blog. Some of these are half-formed thoughts, some are finished essays, and most are somewhere in between.</p>
+</div></div></div></div>
+    </figure>
+    <figure><figcaption>Abierto · Garden activo</figcaption>
+      <div class="spec m site" id="m-open"><div class="stage open"><div class="menu-open">
+    <header class="tab on-cream is-open"><div class="bar">
+      <a class="wm" href="#">Jonathan Ortega</a><button class="menu-btn" type="button" aria-expanded="true" aria-controls="menu-panel">Close</button>
+    </div>
+    <div class="panel on-cream" id="menu-panel">
+      <nav class="nav" aria-label="Principal"><a href="#" aria-current="page">Garden</a><a href="#">About</a><a href="#contacto">Contact</a></nav>
+      <div class="socials ghost"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856" /></svg></a></div>
+    </div></header>
+    </div><div class="ghero"><div class="wrap">
+  <p class="meta">Digital garden</p>
+  <h3>Garden</h3>
+  <p>A garden, not a blog. Some of these are half-formed thoughts, some are finished essays, and most are somewhere in between.</p>
+</div></div></div></div>
+    </figure>
+    <figure><figcaption>Abierto · About hover · GitHub hover · Bluesky pressed</figcaption>
+      <div class="spec m site" id="m-open-states"><div class="stage open"><div class="menu-open">
+    <header class="tab on-cream is-open"><div class="bar">
+      <a class="wm" href="#">Jonathan Ortega</a><button class="menu-btn" type="button" aria-expanded="true" aria-controls="menu-panel">Close</button>
+    </div>
+    <div class="panel on-cream" id="menu-panel">
+      <nav class="nav" aria-label="Principal"><a href="#" aria-current="page">Garden</a><a href="#" class="s-hover">About</a><a href="#contacto">Contact</a></nav>
+      <div class="socials ghost"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg></a><a class="soc s-hover" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg></a><a class="soc s-press" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856" /></svg></a></div>
+    </div></header>
+    </div><div class="ghero"><div class="wrap">
+  <p class="meta">Digital garden</p>
+  <h3>Garden</h3>
+  <p>A garden, not a blog. Some of these are half-formed thoughts, some are finished essays, and most are somewhere in between.</p>
+</div></div></div></div>
+    </figure>
+  </div>
+  <div class="notes pad">
+    <div><b>Botón</b>Menu / Close en Contorno, con texto, no un icono de tres rayas. El texto dice qué hace y se lee sin interpretar un icono. Al abrir, el mismo botón pasa a Close. No hay animación de rayas a X: el cambio de palabra es el estado.</div>
+    <div><b>Panel</b>Cuelga pegado a la pestaña, mismo ancho, mismo borde y misma sombra dura. No es una hoja a pantalla completa, así se conserva la pestaña flotante. Links apilados en Big Shoulders grande. Socials en fila debajo. El hero sigue visible a los lados y debajo, sin desenfoque. Al abrir se bloquea el scroll, Escape y Close cierran, el foco queda dentro y vuelve al botón, aria-expanded y aria-controls. Con movimiento reducido, el panel aparece sin deslizarse.</div>
+  </div>
+</section>
+</body>
+</html>
