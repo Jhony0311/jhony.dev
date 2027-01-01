@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer · variantes</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16243F;--cream:#F1E6D2;--cream-2:#E7D9C0;--choc:#4A2E22;--caramel:#D39A5E;--olive:#55603A;--sage:#A3AE8C;--pink:#F2A7C3;--ink:#141414;--display:"Big Shoulders Display","Arial Narrow",sans-serif;--serif:"Source Serif 4",Georgia,serif;--mono:"Space Mono",ui-monospace,monospace;--rule-navy:rgb(241 230 210 / .22);--rule-cream:rgb(74 46 34 / .25)}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;background:#E9DDC8;color:var(--choc);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}svg{display:block}
+.sheet-top{background:var(--navy);color:var(--cream);padding:36px 56px 40px}
+.sheet-top .k{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--sage);font-size:18px;margin:0 0 8px}
+.sheet-top h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:84px;line-height:.85;margin:0 0 12px}
+.sheet-top p{margin:0 0 6px;max-width:100ch;font-size:18px;line-height:1.5}
+.variant{padding:8px 0 36px}
+.pad{padding:0 56px}
+.cap{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:16px;color:var(--olive);margin:22px 0 8px}
+.frame{position:relative;overflow:hidden;background:var(--cream);width:1440px}
+.wrap{padding:0 56px}
+.mob-wrap{width:390px}
+
+.above{background:var(--cream);padding:36px 0 56px}
+.from{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.ex{font-size:16px;color:var(--choc);border:1px dashed var(--choc);padding:1px 8px;letter-spacing:.12em}
+.row{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:18px 12px 16px;margin:0 -12px;border-top:1px solid var(--rule-cream)}
+.row:last-child{border-bottom:1px solid var(--rule-cream)}
+.row .t{font-family:var(--display);font-weight:700;font-size:34px;line-height:.98;color:var(--navy);text-transform:uppercase;letter-spacing:.005em}
+.row .m{display:flex;align-items:center;gap:18px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.1em;text-transform:uppercase}
+.row .m .p{color:var(--choc)}
+.st{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 9px 3px 7px;line-height:1}
+.st svg{width:16px;height:16px;stroke:var(--ink)}
+.st.seedling{background:var(--caramel);transform:rotate(-5deg)}
+.st.budding{background:var(--pink);transform:rotate(4deg)}
+
+.socials{display:flex;align-items:center;gap:4px}
+.soc{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:2px solid transparent;color:inherit}
+.soc svg{width:20px;height:20px}
+.footline{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:9px 18px 5px;border:2px solid currentColor;background:transparent;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.btn .arr{transition:transform 120ms}
+
+.a{background:var(--navy);color:var(--cream)}
+.a .wrap{padding-top:64px}
+.a-main{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center;padding-bottom:48px}
+.a-title{margin:0;font-family:var(--display);font-weight:900;font-size:96px;line-height:.85;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+.a-title em{font-style:normal;color:var(--caramel)}
+.a-copy{margin:0;font-size:22px;line-height:1.45;max-width:30ch;color:var(--cream)}
+.a .btn{color:var(--cream)}
+.a .footline{border-top:1px solid var(--rule-navy);padding:14px 0 22px;color:var(--sage)}
+.a .socials{color:var(--cream)}
+
+.b{background:var(--cream);color:var(--choc);border-top:2px solid var(--navy)}
+.b .wrap{padding-top:36px;padding-bottom:28px}
+.b-main{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.b-copy{margin:0 0 10px;font-size:22px;line-height:1.45;max-width:52ch;color:var(--choc)}
+.b-mail{font-family:var(--display);font-weight:800;font-size:32px;letter-spacing:.02em;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--olive);padding-bottom:2px}
+.b .socials{color:var(--navy);margin-top:-6px}
+.b .footline{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule-cream);color:var(--olive);font-size:15px}
+
+.c{background:var(--navy);color:var(--cream)}
+.c .wrap{padding-top:44px;padding-bottom:22px}
+.c-main{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.c-lead{margin:0 0 14px;font-size:22px;line-height:1.45;color:var(--cream);max-width:none}
+.c-lead span{color:var(--sage)}
+.c-mail{display:inline-block;font-family:var(--display);font-weight:800;font-size:56px;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:var(--cream);border-bottom:3px solid var(--caramel);padding-bottom:4px}
+.c .socials{color:var(--cream)}
+.c .footline{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule-navy);color:var(--sage)}
+.c-wm{font-weight:800;text-transform:lowercase;letter-spacing:.01em;font-size:20px;color:var(--cream)}
+
+.m{width:390px}
+.m .wrap{padding-left:20px;padding-right:20px}
+.m .above{padding:24px 0 36px}
+.m .row{grid-template-columns:1fr;gap:10px;align-items:start}
+.m .row .t{font-size:28px}
+.m .btn{font-size:22px}
+.m .a .wrap{padding-top:44px}
+.m .a-main{grid-template-columns:1fr;gap:18px;align-items:start;padding-bottom:32px}
+.m .a-title{font-size:64px}
+.m .a-copy{font-size:18px;max-width:none}
+.m .a .btn{justify-self:start}
+.m .a .footline{flex-wrap:wrap;gap:6px 0;padding:10px 0 18px}
+.m .a .socials{order:3;width:100%;justify-content:flex-start;margin-left:-12px}
+.m .b .wrap{padding-top:28px;padding-bottom:22px}
+.m .b-main{flex-direction:column;gap:14px}
+.m .b-copy{font-size:18px}
+.m .b-mail{font-size:28px}
+.m .b .socials{margin-left:-12px}
+.m .b .footline{margin-top:22px}
+.m .c .wrap{padding-top:32px}
+.m .c-main{flex-direction:column;align-items:flex-start;gap:14px}
+.m .c-lead{font-size:18px}
+.m .c-mail{font-size:40px}
+.m .c .socials{margin-left:-12px}
+.m .footline{font-size:15px}
+
+@media (max-width:700px){
+  .desk-only{display:none}
+  .sheet-top,.pad{padding-left:16px;padding-right:16px}
+  .mob-wrap{width:100%}
+  .mob-wrap .frame{width:100%}
+}
+@media (min-width:701px){.mob-only{display:none}}
+</style></head>
+<body>
+<header class="sheet-top">
+<p class="k">jhony.dev · cierre de página</p>
+<h1>Footer</h1>
+<p>Tres cierres con menos protagonismo que el bloque de contacto actual (navy, “LET'S / TALK.” en tamaño póster). Arriba, las últimas filas del garden para ver la transición. Nada de esto está en DESIGN.md todavía.</p>
+</header>
+<section class="variant" id="v-A">
+<p class="cap pad desk-only">A · Cierre compacto navy · 1440</p>
+<div class="desk-only"><div class="frame" id="A-d"><section class="above"><div class="wrap">
+<p class="from">From the garden <span class="ex">Examples</span></p>
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+<a class="row" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4"/><path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 15l0 -6"/></svg>Budding</span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+</div></section><footer class="close a"><div class="wrap">
+<div class="a-main"><h2 class="a-title">Let's <em>talk.</em></h2><p class="a-copy">I'm open to new roles and to invitations to speak at talks and events.</p><a class="btn" href="mailto:hi@jhony.dev">hi@jhony.dev <span class="arr">→</span></a></div>
+<div class="footline"><span>Jonathan Ortega · Panama</span><div class="socials"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856"/></svg></a></div><span>jhony.dev</span></div>
+</div></footer></div></div>
+<p class="cap mob-only">A · Cierre compacto navy · 390</p>
+<div class="mob-only"><div class="mob-wrap"><div class="frame m" id="A-m"><section class="above"><div class="wrap">
+<p class="from">From the garden <span class="ex">Examples</span></p>
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+<a class="row" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4"/><path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 15l0 -6"/></svg>Budding</span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+</div></section><footer class="close a"><div class="wrap">
+<div class="a-main"><h2 class="a-title">Let's <em>talk.</em></h2><p class="a-copy">I'm open to new roles and to invitations to speak at talks and events.</p><a class="btn" href="mailto:hi@jhony.dev">hi@jhony.dev <span class="arr">→</span></a></div>
+<div class="footline"><span>Jonathan Ortega · Panama</span><div class="socials"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856"/></svg></a></div><span>jhony.dev</span></div>
+</div></footer></div></div></div>
+</section>
+<section class="variant" id="v-B">
+<p class="cap pad desk-only">B · Pie en crema con regla · 1440</p>
+<div class="desk-only"><div class="frame" id="B-d"><section class="above"><div class="wrap">
+<p class="from">From the garden <span class="ex">Examples</span></p>
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+<a class="row" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4"/><path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 15l0 -6"/></svg>Budding</span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+</div></section><footer class="close b"><div class="wrap">
+<div class="b-main"><div><p class="b-copy">Let's talk. I'm open to new roles and to invitations to speak at talks and events.</p><a class="b-mail" href="mailto:hi@jhony.dev">hi@jhony.dev →</a></div><div class="socials"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856"/></svg></a></div></div>
+<div class="footline"><span>Jonathan Ortega · Panama</span><span>jhony.dev</span></div>
+</div></footer></div></div>
+<p class="cap mob-only">B · Pie en crema con regla · 390</p>
+<div class="mob-only"><div class="mob-wrap"><div class="frame m" id="B-m"><section class="above"><div class="wrap">
+<p class="from">From the garden <span class="ex">Examples</span></p>
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+<a class="row" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4"/><path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 15l0 -6"/></svg>Budding</span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+</div></section><footer class="close b"><div class="wrap">
+<div class="b-main"><div><p class="b-copy">Let's talk. I'm open to new roles and to invitations to speak at talks and events.</p><a class="b-mail" href="mailto:hi@jhony.dev">hi@jhony.dev →</a></div><div class="socials"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856"/></svg></a></div></div>
+<div class="footline"><span>Jonathan Ortega · Panama</span><span>jhony.dev</span></div>
+</div></footer></div></div></div>
+</section>
+<section class="variant" id="v-C">
+<p class="cap pad desk-only">C · Firma · 1440</p>
+<div class="desk-only"><div class="frame" id="C-d"><section class="above"><div class="wrap">
+<p class="from">From the garden <span class="ex">Examples</span></p>
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+<a class="row" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4"/><path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 15l0 -6"/></svg>Budding</span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+</div></section><footer class="close c"><div class="wrap">
+<div class="c-main"><div><p class="c-lead">Let's talk. <span>I'm open to new roles and to invitations to speak at talks and events.</span></p><a class="c-mail" href="mailto:hi@jhony.dev">hi@jhony.dev →</a></div><div class="socials"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856"/></svg></a></div></div>
+<div class="footline"><span>Jonathan Ortega · Panama</span><a class="c-wm" href="#">jhony.dev</a></div>
+</div></footer></div></div>
+<p class="cap mob-only">C · Firma · 390</p>
+<div class="mob-only"><div class="mob-wrap"><div class="frame m" id="C-m"><section class="above"><div class="wrap">
+<p class="from">From the garden <span class="ex">Examples</span></p>
+<a class="row" href="#"><span class="t">Composed components: the design-system pattern nobody uses</span><span class="m"><span class="p">Code</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+<a class="row" href="#"><span class="t">Mocks as a contract between front end and backend</span><span class="m"><span class="p">Code</span><span class="st budding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4"/><path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 15l0 -6"/></svg>Budding</span></span></a>
+<a class="row" href="#"><span class="t">Fast iteration vs. technical debt</span><span class="m"><span class="p">Product</span><span class="st seedling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/></svg>Seedling</span></span></a>
+</div></section><footer class="close c"><div class="wrap">
+<div class="c-main"><div><p class="c-lead">Let's talk. <span>I'm open to new roles and to invitations to speak at talks and events.</span></p><a class="c-mail" href="mailto:hi@jhony.dev">hi@jhony.dev →</a></div><div class="socials"><a class="soc" href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a><a class="soc" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a><a class="soc" href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.335 5.144c-1.654 -1.199 -4.335 -2.127 -4.335 .826c0 .59 .35 4.953 .556 5.661c.713 2.463 3.13 2.75 5.444 2.369c-4.045 .665 -4.889 3.208 -2.667 5.41c1.03 1.018 1.913 1.59 2.667 1.59c2 0 3.134 -2.769 3.5 -3.5c.333 -.667 .5 -1.167 .5 -1.5c0 .333 .167 .833 .5 1.5c.366 .731 1.5 3.5 3.5 3.5c.754 0 1.637 -.571 2.667 -1.59c2.222 -2.203 1.378 -4.746 -2.667 -5.41c2.314 .38 4.73 .094 5.444 -2.369c.206 -.708 .556 -5.072 .556 -5.661c0 -2.953 -2.68 -2.025 -4.335 -.826c-2.293 1.662 -4.76 5.048 -5.665 6.856c-.905 -1.808 -3.372 -5.194 -5.665 -6.856"/></svg></a></div></div>
+<div class="footline"><span>Jonathan Ortega · Panama</span><a class="c-wm" href="#">jhony.dev</a></div>
+</div></footer></div></div></div>
+</section>
+
+</body></html>
