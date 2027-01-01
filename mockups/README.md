@@ -15,7 +15,7 @@ Final visual references for the approved pages. Build from these files and the m
 | Garden entry · code ligatures | §7.4, code blocks | `post/post-code-ligatures.png` |
 | Garden entry · full-width hero image | §7.4, full-width hero image | `post/post-hero-1440.png`, `post/post-hero-390.png`, `post/post-hero-1440-dark.png`, `post/post-hero-detail.png` |
 
-HTML sources sit beside the screenshots: `home-final/index.html`, `about/index.html` (contains A and B; only the A frames are the reference), `garden-final/index.html`, `post/wide.html` (A2), `post/hero.html` (hero image).
+HTML sources sit beside the screenshots: `home-final/index.html`, `garden-final/index.html`, `post/wide.html` (A2), `post/hero.html` (hero image).
 
 ## Not references
 
