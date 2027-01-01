@@ -177,10 +177,16 @@ Chosen Dec 31 2026: **floating tab** on desktop (option 2, "Pestaña flotante") 
   - Pressed: same border and background, moves 2px down-right, no shadow.
   - Focus-visible: 3px navy outline, 3px offset.
   - Desktop order, left to right: X, LinkedIn, GitHub, Bluesky. Gap 4px. The divider before the group is decorative.
+- **Language switcher (approved by Jonathan, Jan 1 2027, exactly as mocked in `mockups/home-final/`):** text `ES / EN`, Big Shoulders 700, uppercase, tracking 0.14em, in the tab text color (navy on the light tab, cream on the dark tab). The current locale is a `<span>`, not a link, with a 2px underline in the current text color. The other locale is a link at 62% opacity. The slash between them is at 50% opacity. Gap between the three parts: 6px. Min-height 44px.
+  - **Desktop (≥ 860px):** at the end of the tab, after the theme toggle. 18px. Margin-left 6px, with a 1px left divider (`--rule-cream`; in dark, cream at 20%) and padding 6px 8px 3px 14px. The theme toggle is therefore no longer the last item in the desktop tab.
+  - **390, closed and open:** in the bar, between the wordmark and the `Menú` / `Cerrar` button. 16px. No divider, padding 6px 8px 3px 0, margin-right 4px, pushed to the right (`margin-left: auto`). It stays in that bar position when the menu is open and is **not** repeated inside the open panel.
+  - **Links:** each locale link carries `lang` and `hreflang` of its target (`lang="en" hreflang="en"` on `EN` from a Spanish page; `lang="es" hreflang="es"` on `ES` from an English page). The link keeps the current path and its query parameters, changing only the locale prefix: Spanish is the root, English is under `/en/`.
+  - Accessible name of the link: the target language ("English" / "Español"). It is part of the tab, so on mobile it stays inside the open-menu focus trap.
+
 - **Hero clearance:** the hero reserves space under the tab so the first line is not covered. Desktop: tab top 12px + tab height about 60px + 20px gap, so content starts about 92px from the top of the page. Mobile closed: tab top 10px + tab height about 56px + gap, content starts about 84px from the top.
 
 #### Mobile menu (< 860px)
-- **Closed:** the same floating tab, inset 10px from the top and 12px from the sides, min-height 52px. Wordmark left, menu button right. The three links and the socials are not shown in the closed bar.
+- **Closed:** the same floating tab, inset 10px from the top and 12px from the sides, min-height 52px. Wordmark left, language switcher (`ES / EN`), menu button right. The three links and the socials are not shown in the closed bar.
 - **Menu button:** Contorno button (§4.6) with the text label `Menu`, not a three-line icon. Big Shoulders 800, 16px, uppercase, tracking 0.08em, 2px navy border, min 44px tall. Hover, pressed and focus follow §4.6 on cream. When the panel is open the same button reads `Close`. No line-to-X animation: the word is the state.
 - **Open:** a dropdown panel attached to the bottom of the tab, same width, same 2px navy side and bottom borders, same hard shadow. Not a full-screen sheet and not a side panel, so the floating tab stays the object. The panel is cream. Inside: `Garden`, `About`, `Contact` stacked vertically, then the four social icons in one horizontal row under a 2px navy rule.
   - Stacked links: Big Shoulders 800, 44px, uppercase, tracking 0.04em, navy, min-height 64px, full panel width, left aligned. Current, hover, pressed and focus match the desktop links.
@@ -217,10 +223,10 @@ Final sticker = the current neo-brutal sticker (variant A, with pink) plus a Tab
 - In catalog rows (§4.5) the sticker leads the row on the left at 1440. On 390 px it sits above the title, left aligned, never overlapping it.
 - Same sticker on cream and on navy. The fill, ink border and ink shadow do not change with the surface.
 
-### 4.4 Pillar link (Code · Experience · Product)
-- **Look:** a full-width row, not a card. Grid `52px | 1fr | auto`: letter `A`/`B`/`C` in Big Shoulders 700, olive; pillar name in Big Shoulders 800, `pillar` size, uppercase, navy; arrow `→` as a text character in caramel, Big Shoulders 700, ~30px (not a Tabler icon; see §4.11). Top border 2px navy on the first row; each row bottom border 1px `--rule-cream`. Padding 10px 0 6px.
+### 4.4 Pillar link (Código · Experiencia · Producto / Code · Experience · Product)
+- **Look:** a full-width row, not a card. Grid `52px | 1fr | auto`: letter `A`/`B`/`C` in Big Shoulders 700, olive; pillar name in Big Shoulders 800, `pillar` size, uppercase, navy; arrow `→` as a text character in olive `#55603A` in light (as in the approved `mockups/filas-final/` and `mockups/home-final/`), caramel in dark, Big Shoulders 700, ~30px (not a Tabler icon; see §4.11). Top border 2px navy on the first row; each row bottom border 1px `--rule-cream`. Padding 10px 0 6px.
 - **States:** hover → background `cream-hover` extending 12px past the content on both sides, name turns olive, arrow moves 4px right. Focus → focus ring around the row. Active → same as hover.
-- Links (approved Dec 31 2026): `/garden/code`, `/garden/experience`, `/garden/product`. Each is a real page (pillar index), served by the existing `/garden/[category]` route with those three slugs. Visible pillar name: "Experience" (renamed from "Experience & leadership" on Dec 31 2026; it covers leadership, strategy and ways of working). Garden entries stay at the root as `/[slug]`. Do not use query-string filters (`?pillar=`) for pillars.
+- Links (approved Dec 31 2026): `/garden/code`, `/garden/experience`, `/garden/product`. Each is a real page (pillar index), served by the existing `/garden/[category]` route with those three slugs. Visible pillar name: "Experience" (renamed from "Experience & leadership" on Dec 31 2026; it covers leadership, strategy and ways of working). **Labels per locale (approved by Jonathan, Jan 1 2027):** Spanish **Código · Experiencia · Producto**; English **Code · Experience · Product**. Only the visible labels translate, including the pillar in a row's meta footer. Route slugs stay the same in both locales: `/garden/code`, `/garden/experience`, `/garden/product`, and the English pages under `/en/garden/code`, `/en/garden/experience`, `/en/garden/product`. Garden entries stay at the root as `/[slug]`. Do not use query-string filters (`?pillar=`) for pillars.
 
 ### 4.5 Catalog row (garden entry)
 Approved Dec 31 2026: the B + C mix, exactly as mocked in `mockups/filas-final/` (`filasfinal-home-vs-index-1440.png`, `filasfinal-home-vs-index-390.png`, `filasfinal-1440-dark.png`, `filasfinal-hover.png`). It keeps B's open line (rows separated by rules, the stage sticker as the leading element on the left) and C's internal order (title, then summary, then a meta footer inside the entry). No bordered box at rest.
@@ -257,7 +263,7 @@ Approved Dec 31 2026: the B + C mix, exactly as mocked in `mockups/filas-final/`
 - Focus → focus ring on all.
 
 ### 4.7 Closing: contact + footer (variant A, "Cierre compacto navy")
-Jonathan chose footer variant A on Dec 31 2026 because the previous contact block was too big. **§4.7 and §4.8 are merged here:** one navy component closes every page, with the contact content and the footer line together. Reference: `mockups/footer/`, variant A. Measured height of the whole closing, from the top of the navy band to the bottom of the page: **289px at 1440, 360px at 390**.
+Jonathan chose footer variant A on Dec 31 2026 because the previous contact block was too big. **§4.7 and §4.8 are merged here:** one navy component closes every page, with the contact content and the footer line together. Reference: `mockups/footer/`, variant A. Measured height of the whole closing, from the top of the navy band to the bottom of the page: **289px at 1440, 360px at 390**. On the Spanish page the same block measures **~386px at 390** (`mockups/home-final/home-390.png`), because the Spanish sentence wraps onto more lines. The layout does not change; only the height follows the copy.
 
 - **Field:** navy, full width, directly after the last cream content.
 - **Main row (1440):** three columns, `auto 1fr auto`, gap 48px, vertically centered. Padding-top 64px, padding-bottom 48px before the footer line.
@@ -365,7 +371,7 @@ Chosen Dec 31 2026: dark mode with a toggle, system preference as the default. P
 **Theme toggle**
 - **Control:** a ghost icon button, same drawing as the ghost socials: 44×44px, no border at rest, 2px border + hover background on hover, 3px focus-visible outline (navy on the light tab, cream/caramel on the dark tab), 3px offset.
 - **Icon:** Tabler outline, stroke 2, `currentColor`. Show `sun` while dark is active (activates light) and `moon` while light is active (activates dark). Both names exist in Tabler 3.65.
-- **Desktop (≥ 860px):** at the right end of the floating tab, after the four social icons, gap 4px, no divider.
+- **Desktop (≥ 860px):** after the four social icons, gap 4px, no divider, and before the language switcher (§4.1), which is the last item in the tab.
 - **Mobile (< 860px):** not in the closed bar. In the open panel, at the right end of the social row, under the 2px rule. It is inside the focus trap.
 - **Accessible name:** `aria-label="Switch to dark theme"` when light is active, `"Switch to light theme"` when dark is active. Do not also use `aria-pressed`; the changing label already states the action. It is a `<button type="button">`.
 - **Behavior:** click stores the explicit choice (`light` or `dark`) in `localStorage` and applies it. Until the user chooses, the theme follows `prefers-color-scheme` and keeps following system changes.
@@ -379,7 +385,7 @@ Chosen Dec 31 2026: dark mode with a toggle, system preference as the default. P
 - **Full-bleed fields:** navy and cream backgrounds span the viewport; content stays inside the container.
 - **Two equal doors:** on ≥ 860px the About and Garden doors are two equal columns separated by a 1px `--rule-cream` vertical line. Below 860px they stack, About first, separated by a horizontal 1px rule.
 - **Breakpoints:** `sm` 640px, `md` 860px (doors and hero columns switch), `lg` 1440px (design reference). Review widths: 1440 and 390.
-- **Vertical rhythm:** hero padding 56px 0 64px desktop, 28px 0 40px mobile. Doors 72px 0 80px desktop, 48px 0 52px mobile. Closing (§4.7) top padding 64px desktop, 44px mobile.
+- **Vertical rhythm:** hero padding 56px 0 64px desktop, 28px 0 40px mobile. Doors, as in the approved Home mockup (`mockups/home-final/`, `mockups/filas-final/`): padding 56px 56px 64px desktop, 36px 20px 40px mobile. Closing (§4.7) top padding 64px desktop, 44px mobile.
 - **Spacing scale:** 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96 px.
 - **Radius:** 0 everywhere.
 - **Borders:** 1px rules, 2px strong rules, 2.5px sticker border, 3px caramel accent rules, 3px focus ring.
@@ -573,8 +579,10 @@ Copy below is provisional and in English. The site will ship in English and Span
 
 ### 7.1 Home (`/`)
 
+**Approved by Jonathan, Jan 1 2027, as mocked.** Reference mockup: `mockups/home-final/` (`home-1440.png`, `home-390.png`, `home-1440-dark.png`, `home-390-dark.png`, `home-390-menu-open.png`). Spanish is the primary locale.
+
 **Block 1 · Header + hero (navy field) · level 1, Cartel clásico (§4.12)**
-- Header: floating tab, §4.1 + §4.2. Sticky. Desktop shows links and social icons; mobile shows the wordmark and the `Menu` button.
+- Header: floating tab, §4.1 + §4.2. Sticky. Desktop shows links, social icons, the theme toggle and the `ES / EN` switcher. Mobile closed shows the wordmark, the `ES / EN` switcher and the `Menú` button.
 - Meta line above the mark, with a 1px `--rule-navy` top rule: left `SOFTWARE ENGINEER`, right `BASED IN PANAMA`, `label` size, sage.
 - Hero mark: §4.2. Fallback = `JONATHAN` (cream) / `ORTEGA` (caramel, right aligned), `poster` size. Jonathan's lettering, when it exists, replaces only these two lines.
 - Under a 3px caramel rule, two columns (1fr / 1.2fr): left `PRODUCT × DESIGN` / `× ENGINEERING` in Big Shoulders 800, `role` size, cream (keep this line unless Jonathan says otherwise); right the hero line in Source Serif 4, `lead` size, cream, with the first sentence in 600 caramel:
@@ -591,10 +599,12 @@ Copy below is provisional and in English. The site will ship in English and Span
 - **Door 02 · Garden** (right). Number `02` + `GARDEN`. Intro:
   > A garden, not a blog. Some of these are half-formed thoughts, some are finished essays, and most are somewhere in between.
 
-  Then the three pillar links (§4.4): `A Code`, `B Experience`, `C Product`. Then "From the garden" label (olive) with a dashed-outline `EXAMPLES` tag on the right while entries are placeholders, and three catalog rows in the compact Home density (§4.5: sticker on the left, title, pillar only; no summary, type or date):
-  1. "Composed components: the design-system pattern nobody uses" — Code, Seedling
-  2. "Mocks as a contract between front end and backend" — Code, Budding
-  3. "Fast iteration vs. technical debt" — Product, Seedling
+  Then the three pillar links (§4.4): `A Código`, `B Experiencia`, `C Producto` (English: `A Code`, `B Experience`, `C Product`). Slugs stay `/garden/code`, `/garden/experience`, `/garden/product`. Then "From the garden" label (olive) with a dashed-outline `EXAMPLES` tag on the right while entries are placeholders, and three catalog rows in the compact Home density (§4.5: sticker on the left, title, pillar only; no summary, type or date):
+  1. "Composed components: the design-system pattern nobody uses" — Código (Code), Brote (Seedling)
+  2. "Mocks as a contract between front end and backend" — Código (Code), Retoño (Budding)
+  3. "Fast iteration vs. technical debt" — Producto (Product), Brote (Seedling)
+
+  These three are the example entries, marked with the dashed `EJEMPLOS` tag. The third entry is "Fast iteration vs. technical debt" (Producto, Brote), as mocked in `mockups/home-final/`, not the "Strategic over tactical" row shown in `mockups/filas-final/`. The About excerpt is the full paragraph above, including "Somewhere along the way…". On the Spanish Home, each English-only entry also shows the `EN` meta marker after the pillar (§7.5).
 - The two doors carry equal visual weight: same heading size, same top alignment.
 - **1440:** two columns. **390:** stacked, About then Garden.
 
@@ -680,7 +690,7 @@ Order: chapter header (with intro) → Experiencia → Cómo trabajo → Fuera d
 ### 7.5 Untranslated entries (approved by Jonathan, Dec 31 2026)
 
 Spanish is the primary locale (root, no prefix); English lives under `/en/`. When a garden entry exists only in English, the Spanish pages still list it so the garden never looks empty:
-- **Rows (§4.5):** the meta footer gets an extra `EN` item after the pillar (`Code · EN · …`), Big Shoulders 800 uppercase, olive (sage in dark), same size as the meta. Not a sticker, no border, so it never competes with the stage sticker. Its `title`/accessible text: "Disponible solo en inglés".
+- **Rows (§4.5):** the meta footer gets an extra `EN` item after the pillar (`Código · EN · …`; English label `Code · EN · …`), Big Shoulders 800 uppercase, olive (sage in dark), same size as the meta. Not a sticker, no border, so it never competes with the stage sticker. Its `title`/accessible text: "Disponible solo en inglés".
 - **Entry page:** the Spanish URL renders the English entry with a one-line notice between the header meta block and the body, at text measure (760px): Source Serif 4 italic, `lead` size −2px, olive, left 2px olive rule, copy "Esta entrada todavía está solo en inglés." The article body gets `lang="en"`; the page chrome stays `lang="es"`. `hreflang` alternates list only locales that really exist; canonical points to the English URL until a translation exists.
 - When the translation is published, the marker and notice disappear automatically.
 
