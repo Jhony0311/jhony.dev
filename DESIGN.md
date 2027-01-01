@@ -375,7 +375,7 @@ Chosen Dec 31 2026: dark mode with a toggle, system preference as the default. P
 ## 5. Layout Principles
 
 - **Container:** max width `82.5rem` (1320px), centered. Inline gutter `clamp(1.25rem, 0.4143rem + 3.429vw, 3.5rem)` (20px at 390, 56px at 1440).
-- **Reading measure:** entry body uses the 760px text measure (`--measure-text`); intros and bios max `48ch` inside a door.
+- **Reading measure:** entry body max `760px` (`--measure-text`, §7.4); intros and bios max `48ch` inside a door.
 - **Full-bleed fields:** navy and cream backgrounds span the viewport; content stays inside the container.
 - **Two equal doors:** on ≥ 860px the About and Garden doors are two equal columns separated by a 1px `--rule-cream` vertical line. Below 860px they stack, About first, separated by a horizontal 1px rule.
 - **Breakpoints:** `sm` 640px, `md` 860px (doors and hero columns switch), `lg` 1440px (design reference). Review widths: 1440 and 390.
@@ -469,7 +469,7 @@ Chosen Dec 31 2026: dark mode with a toggle, system preference as the default. P
 
   /* Layout */
   --container-site: 82.5rem;
-  --container-reading: 68ch;
+  --container-reading: 760px;
   --container-door: 48ch;
   --spacing-gutter: clamp(1.25rem, 0.4143rem + 3.429vw, 3.5rem);
   --breakpoint-md: 53.75rem; /* 860px */
@@ -605,21 +605,50 @@ Email button: hi@jhony.dev. Social icons in the footer line: X, LinkedIn (linked
 
 ### 7.2 About (`/about`)
 
-1. **Header + chapter header (navy), level 2 of §4.12:** floating tab as §4.1, `About` current. Eyebrow `JONATHAN ORTEGA`, sage. Title `ABOUT`, `chapter-title` (64 → 168px), cream, then the 3px caramel rule. Intro copy: **TBD, Jonathan to supply.** Until then show no invented intro (the dashed placeholder in the mockup is review-only); the cream career timeline starts right after the rule.
-2. **Career timeline (cream):** not an HR table. Each role is a catalog-like row: left column years in Big Shoulders 800, `pillar` size, caramel is not allowed on cream, so years are olive; right column company in Big Shoulders 800, `row-title`, navy, role in Big Shoulders 700 uppercase, label size, chocolate, and 1–2 lines of description in Source Serif 4. Rows divided by 1px `--rule-cream`. Order newest first:
-   - **2024 – Present · Pinterest** — Senior Software Engineer. (Employer shown as "Pinterest" only.)
-   - **2020 – 2024 · Zinli** — Senior Front End Engineer.
-   - **2013 – 2020 · Mod Op** — Senior Frontend Developer, Tech Lead, Technical Director.
-   - **2011 – 2013 · Early career** — Dichter & Neira, Xeux Innovations.
-   - **Education · Universidad Latina de Panamá** — Ingeniería en Sistemas Informáticos.
-   Role descriptions: only text Jonathan supplies. Do not reuse the placeholder employers (Vectorly Labs, Northline Commerce) or picsum photos.
-   - **1440:** years column ~220px, content right. **390:** years above company.
-3. **How I work (cream or cream-hover band):** heading `HOW I WORK`, `section` size. Copy TBD from Jonathan; may reuse the About excerpt themes (connecting product, design and engineering). No skill bars, no icon cards.
-4. **Personal (chocolate or navy field):** heading `OFF THE CLOCK`, `section`. If on navy, text cream; if on chocolate, text cream (9.96:1), labels sage. Copy:
-   > I'm a full-time dad and husband. I like to think of software engineering as the skill that lets me provide, but my full-time role is with my family. Most of my free time goes to anime, casual gaming and a good series. I also practice graffiti lettering, a hobby that keeps me connected to hip hop culture, which I've loved since I was a teenager. I'm sedentary by trade, but I really enjoy exercise: I walk and lift weights, and I try to train three times a week.
+**Approved by Jonathan, Jan 1 2027: variant A, "Cartel editorial", exactly as mocked.** The portrait sits beside "Fuera del trabajo", as in A. Reference mockup: `mockups/about/` variant A (`about-A-1440.png`, `about-A-390.png`, `about-A-1440-dark.png`).
 
-   If Jonathan's own lettering exists, a small piece of it may appear here as a signature; otherwise nothing decorative.
-5. **Closing (contact + footer):** same as Home, §4.7.
+Spanish is the primary locale (root, `/about`); English lives under `/en/about`. Page name: **Sobre mí** / **About**. Nav current item: `Sobre mí` / `About`. The Spanish strings in the mockup are a provisional translation; keep every string ready for i18n and let layouts absorb longer text.
+
+Order: chapter header (with intro) → Experiencia → Cómo trabajo → Fuera del trabajo (portrait beside it, lettering photos below) → closing + footer.
+
+1. **Header + chapter header (navy), level 2 of §4.12.** Floating tab as §4.1, current page outlined. Eyebrow `JONATHAN ORTEGA`, sage, `label` size, tracking 0.16em, 1px field rule above and 12px padding. Title `SOBRE MÍ` / `ABOUT`, Big Shoulders 900, uppercase, cream, `chapter-title` (168px at 1440, 64px at 390), line-height 0.84. Then the 3px caramel rule, full content width (36px above and 40px below at 1440; 22px and 26px at 390). Block min-height **600px at 1440** and **451px at 390**, padding as §4.12.
+   - **Intro: TBD, Jonathan to supply.** Review mockups only: a dashed sage box, Space Mono 700 14px, sage, padding 10px 12px 8px, max 52ch, reading "Intro pendiente · Jonathan la escribe. Este recuadro solo marca el lugar." That placeholder must not ship. Until the intro exists, the header ends after the caramel rule and the min-height still holds. When written, the intro is Source Serif 4, `lead`, cream, max 52ch (§4.12).
+
+2. **Experiencia (cream).** Heading `EXPERIENCIA` / `EXPERIENCE`, Big Shoulders 800, uppercase, `section` (56px at 1440, 36px at 390), navy, margin-bottom 28px. Section padding 72px 0 8px at 1440, 48px 0 8px at 390. Not an HR table: each entry is a catalog-like row, newest first, divided by 1px `--rule-cream` (top rule on every row, bottom rule after the last).
+   - **Row grid at 1440:** `300px | 1fr`, column gap 28px, padding 26px 0 24px.
+   - **Years (left):** Big Shoulders 800, uppercase, olive `#55603A` (caramel is not allowed on cream), **84px** at 1440, line-height 0.84. The range is stacked on two lines, with the dash after the first year: `2024 —` / `HOY`.
+   - **Company:** Big Shoulders 800, uppercase, navy, **48px** at 1440, line-height 0.95.
+   - **Role:** Big Shoulders 700, uppercase, tracking 0.12em, chocolate, **20px**, margin-top 8px.
+   - **Description:** Source Serif 4, **19px**, line-height 1.6, chocolate, max 62ch, margin-top 12px. Only text Jonathan supplies. Do not reuse the placeholder employers (Vectorly Labs, Northline Commerce) or picsum photos. Employer shown as "Pinterest" only, no BairesDev.
+   - **Entries, as mocked (Spanish provisional):**
+     - `2024 — hoy` · **Pinterest** — Senior Software Engineer. "Desde agosto de 2024. Sitios en React para la org MCDC."
+     - `2020 — 2024` · **Zinli** — Senior Front End Engineer. "Agosto 2020 – agosto 2024. Productos web y móviles en React y React Native, y una librería de UI móvil documentada en Storybook."
+     - `2013 — 2020` · **Mod Op** — multi-role, see below.
+     - `2011 — 2013` · **Inicios** / **Early career** — role line `Dichter & Neira · Xeux Innovations`. "Dichter & Neira, 2012–2013. Xeux Innovations, 2011–2012."
+     - `2010 — 2016` · **Universidad Latina de Panamá** — `Ingeniería en Sistemas Informáticos`. No description line.
+   - **Mod Op multi-role stack:** the role line lists the three titles, `Senior Frontend Developer · Tech Lead · Technical Director`. Under it, a list (no bullets, margin-top 12px) with one line per role, Big Shoulders 700, uppercase, tracking 0.12em, 18px, padding 2px 0: a date span in olive, inline-block, min-width **210px**, then the title in chocolate. As mocked: `may 2013 – mar 2020` Senior Frontend Developer; `Dic 2015 – Ago 2020` Tech Lead; `mar 2020 – Ago 2020` Technical Director. The description follows the list.
+   - **390:** one column, gap 8px, row padding 22px 0 18px. Years sit above the company, on **one line** (`2024 — HOY`), **64px**. Company **34px**, role **16px**, description **17px**. In the Mod Op stack the date goes on its own line above the title (min-width removed).
+
+3. **Cómo trabajo (cream-hover band `#E7D9C0`).** Heading `CÓMO TRABAJO` / `HOW I WORK`, same `section` style as Experiencia. Band margin-top 56px, padding 72px 0 80px at 1440; margin-top 36px, padding 48px 0 52px at 390. **Copy TBD from Jonathan.** Review mockups only: the same dashed box, but olive text and olive dashed border on the band, "Cómo trabajo · texto pendiente de Jonathan. Este recuadro solo marca el lugar." It must not ship. No skill bars, no icon cards.
+
+4. **Fuera del trabajo (navy field).** Heading `FUERA DEL TRABAJO` / `OFF THE CLOCK`, `section`, cream. Padding 80px 0 88px at both widths. Text Source Serif 4, `lead` (22px), line-height 1.5, cream, max 48ch, 18px between paragraphs. Copy, three paragraphs:
+   > I'm a full-time dad and husband. I like to think of software engineering as the skill that lets me provide, but my full-time role is with my family.
+   >
+   > Most of my free time goes to anime, casual gaming and a good series. I also practice graffiti lettering, a hobby that keeps me connected to hip hop culture, which I've loved since I was a teenager.
+   >
+   > I'm sedentary by trade, but I really enjoy exercise: I walk and lift weights, and I try to train three times a week.
+
+   - **Grid at 1440:** `1.35fr | 0.65fr`, gap 64px, align start. Text and the LinkedIn button on the left; **portrait slot on the right**.
+   - **Portrait slot:** ratio **4:5**, full right column, **411×514px at 1440**. Review mockup: 1px dashed sage border, sage Space Mono 700 14px label "Retrato pendiente", centered. The photo comes later; the dashed box must not ship. Until the photo exists, leave the slot empty rather than filling it with a stock image.
+   - **LinkedIn (Contorno, §4.6, on navy):** under the last paragraph, margin-top 28px, `LINKEDIN →`, cream 2px border and cream text, `button` size (26px at 1440, 22px at 390), min-height 44px, `https://www.linkedin.com/in/jmoj/`, new tab, `rel="noopener noreferrer"`.
+   - **Lettering photos, inside the same navy block, below the grid:** label `LETTERING · FOTOS PENDIENTES` (English `LETTERING · PHOTOS PENDING`), Big Shoulders 700, uppercase, tracking 0.14em, sage, `lead` size 22px, margin 0 0 18px. Then **three photo slots** in a row: `repeat(3, 1fr)`, gap 18px, margin-top 18px, each ratio **4:3**, **431×323px at 1440**, 1px dashed sage while pending, label "Foto de lettering pendiente". These are photos of Jonathan's own graffiti lettering practice, still to come. Dashed placeholders must not ship.
+   - **390:** the grid stacks, gap 28px: text, LinkedIn button, then the portrait, left aligned, **max-width 220px** (220×275px, still 4:5). The three lettering slots stack in one column, gap 12px, each ratio **16:7** (350×153px).
+
+5. **Closing (contact + footer), §4.7 variant A.** Same navy as the personal block, so it reads as one navy close. `HABLEMOS.` / `LET'S TALK.` with the caramel period, `close-title` (96px at 1440, 64px at 390). Sentence: "I'm open to new roles and to invitations to speak at talks and events." (Spanish provisional: "Estoy abierto a nuevos roles y a invitaciones para hablar en charlas y eventos.") Contorno mailto `HI@JHONY.DEV →`. Footer line: `JONATHAN ORTEGA · PANAMÁ` / `JONATHAN ORTEGA · PANAMA`, four ghost Tabler socials, `JHONY.DEV`. Measured height 289px at 1440 and 386px at 390 in this mockup.
+
+**Dark mode (§4.13, as mocked in `about-A-1440-dark.png`).** Same layout. Chapter header, personal block and closing use the lifted navy `#1E2F52`; cream paper becomes `#16120F`; the Cómo trabajo band becomes `#221C18`. Headings and company names on paper become cream; years and the Mod Op date spans become sage `#A3AE8C`; body text becomes cream. Row rules become cream at 20% opacity. Eyebrow, caramel rule, dashed placeholder borders, portrait and lettering slots stay sage. Tab follows the dark tab (§4.13).
+
+**No stage stickers and no garden links on About.** If one is added later on the Spanish page, the stage names are Brote / Retoño / Perenne (Seedling / Budding / Evergreen).
 
 ### 7.3 Garden index (`/garden`)
 
