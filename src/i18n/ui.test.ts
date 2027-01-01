@@ -21,6 +21,15 @@ describe("ui catalogs", () => {
     expect(t("es", "stageEvergreen")).toBe("Perenne");
   });
 
+  it("uses the approved garden pillar labels", () => {
+    expect(t("en", "pillarCode")).toBe("Code");
+    expect(t("en", "pillarExperience")).toBe("Experience");
+    expect(t("en", "pillarProduct")).toBe("Product");
+    expect(t("es", "pillarCode")).toBe("Código");
+    expect(t("es", "pillarExperience")).toBe("Experiencia");
+    expect(t("es", "pillarProduct")).toBe("Producto");
+  });
+
   it("returns a string for every key in every locale", () => {
     for (const locale of locales) {
       for (const key of Object.keys(ui.en) as UiKey[]) {
