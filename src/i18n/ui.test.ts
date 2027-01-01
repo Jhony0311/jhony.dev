@@ -12,6 +12,15 @@ describe("ui catalogs", () => {
     expect(t("es", "copyright", { year: 2026 })).toBe("© 2026 Jonathan Ortega");
   });
 
+  it("uses the approved garden stage labels", () => {
+    expect(t("en", "stageSeedling")).toBe("Seedling");
+    expect(t("en", "stageBudding")).toBe("Budding");
+    expect(t("en", "stageEvergreen")).toBe("Evergreen");
+    expect(t("es", "stageSeedling")).toBe("Brote");
+    expect(t("es", "stageBudding")).toBe("Retoño");
+    expect(t("es", "stageEvergreen")).toBe("Perenne");
+  });
+
   it("returns a string for every key in every locale", () => {
     for (const locale of locales) {
       for (const key of Object.keys(ui.en) as UiKey[]) {

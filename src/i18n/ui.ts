@@ -175,7 +175,7 @@ export const ui = {
     typeNote: "Nota",
     typeSnippet: "Fragmento",
     stageSeedling: "Brote",
-    stageBudding: "Creciendo",
+    stageBudding: "Retoño",
     stageEvergreen: "Perenne",
     contactEyebrow: "Contacto",
     contactTitle: "Hablemos",
